@@ -4,6 +4,7 @@ import io
 import json
 
 from history_store import _prepare
+from upload_limits import CSV_MIB, check_size
 
 COLUMNS = ["run_date", "distance_km", "duration", "purpose", "effort", "route", "weather",
            "cadence_spm", "step_length_m", "elevation_gain_m"]
@@ -29,8 +30,7 @@ def duration_seconds(text):
 
 
 def decode_csv(data):
-    if len(data) > 5_000_000:
-        raise ValueError("CSV不能超过5MB")
+    check_size(data, CSV_MIB, "CSV")
     for encoding in ("utf-8-sig", "gb18030"):
         try:
             return data.decode(encoding), encoding

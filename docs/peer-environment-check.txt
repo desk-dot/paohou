@@ -1,0 +1,4 @@
+AI Windows environment diagnostic; no remote access.
+After patch.dict restoration, native inheritance exit=128
+Missing empty Git value detected=True
+Explicit complete environment mapping exit=0

@@ -5,6 +5,7 @@ import json
 import tempfile
 
 from workspace_store import WorkspaceStore, encode, now
+from upload_limits import MIB, WORKSPACE_MIB, check_size
 
 TABLES = ("runs", "reports", "cases", "goals", "observations")
 FORMAT = "paohou-workspace-v1"
@@ -15,12 +16,11 @@ def export_workspace(store):
     with closing(store._connect()) as con:
         for name in TABLES[1:]:
             payload[name] = [dict(row) for row in con.execute(f"SELECT * FROM {name}")]
-    return encode(payload, limit=30_000_000).encode("utf-8")
+    return encode(payload, limit=WORKSPACE_MIB * MIB).encode("utf-8")
 
 
 def read_backup(data):
-    if len(data) > 30_000_000:
-        raise ValueError("工作台备份不能超过30MB")
+    check_size(data, WORKSPACE_MIB, "工作台备份")
     try:
         payload = json.loads(data.decode("utf-8-sig"))
     except (UnicodeDecodeError, ValueError):

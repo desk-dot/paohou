@@ -8,6 +8,7 @@ from pathlib import Path
 import sqlite3
 
 from analysis_tools import calculate_metrics, validate_record
+from upload_limits import RECORD_MIB, check_size
 
 
 def default_history_path():
@@ -37,8 +38,7 @@ def _prepare(raw_record, *, run_date, purpose="未标注", effort=None, route=""
                                separators=(",", ":"))
     except (TypeError, ValueError):
         raise ValueError("跑步记录不能保存为 JSON") from None
-    if len(canonical.encode("utf-8")) > 1_000_000:
-        raise ValueError("单条跑步记录不能超过 1 MB")
+    check_size(canonical.encode("utf-8"), RECORD_MIB, "单条跑步记录")
     fingerprint = hashlib.sha256((day + "\0" + canonical).encode("utf-8")).hexdigest()
     return {"run_date": day, "purpose": purpose, "effort": effort, "route": route,
             "weather": weather, "record_json": canonical, "fingerprint": fingerprint,

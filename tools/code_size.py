@@ -32,7 +32,7 @@ def inventory(root):
     rows = []
     for path in sorted(root.rglob("*.py")):
         relative = path.relative_to(root)
-        if any(part in (".venv", ".git", "__pycache__", "outputs", "private") for part in relative.parts):
+        if any(part.startswith(".venv") or part in (".git", "__pycache__", "outputs", "private") for part in relative.parts):
             continue
         category = "tests" if relative.parts[0] == "tests" else "tools" if relative.parts[0] == "tools" else "program"
         rows.append({"file": relative.as_posix(), "category": category, **count_file(path)})

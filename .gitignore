@@ -1,4 +1,5 @@
 .venv/
+.venv.invalid-*/
 __pycache__/
 *.pyc
 .env

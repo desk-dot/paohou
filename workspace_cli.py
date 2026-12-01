@@ -10,6 +10,7 @@ from data_import import preview_csv, commit_csv
 from training_analytics import overview, period_report
 from workspace_backup import export_workspace, preview_backup, import_workspace
 from workspace_store import WorkspaceStore
+from upload_limits import CSV_MIB, WORKSPACE_MIB, MIB
 
 
 def parser():
@@ -60,7 +61,7 @@ def main(argv=None):
                        "distance_km": r["metrics"]["distance_km"], "pace": r["metrics"]["average_pace"],
                        "scope": r["metrics"]["scope"]} for r in store.list_runs()]
         elif args.command == "import-csv":
-            data = read_limited(args.input, 5_000_000)
+            data = read_limited(args.input, CSV_MIB * MIB)
             result = {"added": commit_csv(store, data)} if args.commit else preview_csv(data)
         elif args.command == "backup":
             if args.output.resolve() == store.path.resolve():
@@ -69,7 +70,7 @@ def main(argv=None):
             write_new(args.output, data)
             result = {"saved": str(args.output), "bytes": len(data)}
         elif args.command == "restore":
-            data = read_limited(args.input, 30_000_000)
+            data = read_limited(args.input, WORKSPACE_MIB * MIB)
             result = import_workspace(store, data) if args.commit else preview_backup(data)
         else:
             text = period_report(store.list_runs(), args.end, args.days)

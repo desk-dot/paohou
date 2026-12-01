@@ -19,6 +19,9 @@ from workspace_store import WorkspaceStore
 from workspace_service import ensure_run, archive_review, new_investigation, advance_investigation
 from workspace_ui import PAGES, render_workspace
 from model_client import ModelClient, ModelError, extract_record
+from model_setup import connection_settings
+from upload_limits import (RECORD_MIB, HISTORY_MIB, IMAGE_MIB, IMAGE_BATCH_MIB,
+                           check_size, check_images)
 
 st.set_page_config(page_title="跑后 · Keep 跑步复盘", page_icon=":material/directions_run:", layout="wide")
 for key, default in {"record": None, "version": 0, "report": None, "source": "",
@@ -37,14 +40,8 @@ st.caption("记录跑步 · 长期追踪 · 带证据复盘 · 把观察带到�
 
 with st.sidebar:
     st.subheader("模型连接")
-    st.caption("截图识别需要图片输入能力；AI 复盘需要工具调用能力。填写服务商实际提供的配置。")
-    base_url = st.text_input("API Base URL", value=os.getenv("RUN_BASE_URL", ""), placeholder="https://服务商地址/v1")
-    api_key = st.text_input("API Key", value=os.getenv("RUN_API_KEY", ""), type="password")
-    vision_model = st.text_input("截图识别模型", value=os.getenv("RUN_VISION_MODEL", ""))
-    review_model = st.text_input("复盘模型", value=os.getenv("RUN_REVIEW_MODEL", ""))
-    st.caption("并行智算云 Base URL：https://llmapi.paratera.com/v1；模型 ID 以账号可用列表为准。")
-    st.caption("配置只保留在当前会话内。也可通过 RUN_* 环境变量配置。")
-    st.caption(f"本机日志：{history_store.path}。清空会话不会删除日志。")
+    base_url, api_key, vision_model, review_model = connection_settings()
+    st.caption("清空会话不会删除已保存的跑步和报告；数据路径见导入与备份。")
     if st.button("清空本次会话", key="clear"):
         st.session_state.clear()
         st.rerun()
@@ -68,8 +65,12 @@ if page != "本次复盘":
 
 
 st.subheader("1 · 导入一次跑步")
-confirmed_json = st.file_uploader("已有确认数据 JSON（无需截图或模型）", type=["json"], key="current_json")
-uploads = st.file_uploader("上传同一次跑步的总览、分段配速及步频/步幅截图", type=["png", "jpg", "jpeg", "webp"], accept_multiple_files=True)
+confirmed_json = st.file_uploader("已有确认数据 JSON（无需截图或模型）", type=["json"], key="current_json",
+                                  max_upload_size=RECORD_MIB, help="单条记录最多1 MiB。")
+uploads = st.file_uploader("上传同一次跑步的总览、分段配速及步频/步幅截图", type=["png", "jpg", "jpeg", "webp"],
+                           accept_multiple_files=True, max_upload_size=IMAGE_MIB,
+                           help="最多6张，单张10 MiB、合计20 MiB。可同时提供总览与曲线图。")
+st.caption("截图最多6张，单张10 MiB、合计20 MiB。曲线可提取定性观察；精确均值需图片上的明确汇总数字。")
 upload_signature = hashlib.sha256(b"".join(f.getvalue() for f in uploads)).hexdigest()
 if st.session_state.get("upload_signature") != upload_signature:
     st.session_state.upload_signature = upload_signature
@@ -80,7 +81,7 @@ if uploads:
     with st.expander("查看已上传截图"):
         for uploaded in uploads[:6]:
             try:
-                st.image(uploaded.getvalue(), caption=uploaded.name, width=320, alt="待识别的 Keep 跑步记录截图")
+                st.image(uploaded.getvalue(), caption=uploaded.name, width="stretch", alt="待识别的 Keep 跑步记录截图")
             except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
                 st.warning("有一张文件无法作为图片预览，请移除后重新上传。")
 consent = st.checkbox("允许将这些截图发送至上方填写的模型服务商进行识别", key=f"consent_{upload_signature}")
@@ -95,8 +96,7 @@ if manual:
     load_record({"splits": [], "uncertainties": []}, "手动录入")
 if load_json and confirmed_json is not None:
     try:
-        if confirmed_json.size > 1_000_000:
-            raise ValueError("单条确认数据不能超过 1 MB")
+        check_size(confirmed_json.size, RECORD_MIB, "单条确认数据")
         imported = json.loads(confirmed_json.getvalue().decode("utf-8-sig"))
         validate_record(imported)
         load_record(imported, "导入已确认 JSON · 请再次核对")
@@ -106,8 +106,7 @@ if recognize and consent and uploads:
     try:
         client = ModelClient(base_url, api_key, vision_model)
         images = []
-        if len(uploads) > 6 or sum(f.size for f in uploads) > 20 * 1024 * 1024:
-            raise ModelError("每次最多 6 张截图，总大小不超过 20 MB。")
+        check_images([(f.getvalue(), "") for f in uploads])
         for uploaded in uploads:
             data = uploaded.getvalue()
             with Image.open(io.BytesIO(data)) as img:
@@ -116,8 +115,12 @@ if recognize and consent and uploads:
             images.append((data, mime))
         with st.spinner("正在提取截图中的数据，请稍候…"):
             load_record(extract_record(client, images), "Keep 截图识别 · 请逐项核对")
-    except (ModelError, UnidentifiedImageError, OSError, Image.DecompressionBombError):
-        st.error("截图识别失败：请检查图片、模型名称、接口配置及图片输入能力；也可先手动录入。")
+    except ModelError as exc:
+        st.error(str(exc))
+    except ValueError as exc:
+        st.error(str(exc))
+    except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
+        st.error("图片文件无法解码或尺寸过大。请重新截图或另存为PNG/JPEG后再上传；也可以手动录入。")
 
 with st.expander(f"本机跑步日志（{len(history_rows)} 条）"):
     st.caption("记录仅保存在这台电脑，可加载、删除或导出备份。")
@@ -146,11 +149,10 @@ with st.expander(f"本机跑步日志（{len(history_rows)} 条）"):
                 st.error(f"删除失败：{exc}")
         st.download_button("下载全部历史备份 JSON", history_store.export_json(),
                            file_name="paohou-history.json", mime="application/json")
-    backup_upload = st.file_uploader("导入跑后历史备份 JSON", type=["json"], key="history_backup")
+    backup_upload = st.file_uploader("导入跑后历史备份 JSON", type=["json"], key="history_backup", max_upload_size=HISTORY_MIB)
     if st.button("导入历史备份", disabled=backup_upload is None, key="import_history"):
         try:
-            if backup_upload.size > 5_000_000:
-                raise ValueError("历史备份不能超过 5 MB")
+            check_size(backup_upload.size, HISTORY_MIB, "历史备份")
             added = history_store.import_json(backup_upload.getvalue().decode("utf-8-sig"))
             st.session_state.history_message = f"导入完成，新增 {added} 条记录。"
             st.rerun()
@@ -167,6 +169,13 @@ if st.session_state.record is None:
 st.subheader("2 · 对照原图确认数据")
 st.caption(st.session_state.source)
 raw = st.session_state.record
+if isinstance(raw.get("chart_observations"), list) and raw["chart_observations"]:
+    with st.expander("曲线识别观察：请对照原图核对", expanded=True):
+        for item in raw["chart_observations"]:
+            if isinstance(item, dict):
+                st.write(f"图{item.get('image', '?')}：{item.get('trend', '缺少趋势描述')}")
+                st.caption(str(item.get("limitations", "来源待核对")))
+        st.info("这些观察已放入下方核对说明，可修改或删除。它们不会被当作精确的步频、配速或心率数值。")
 version = st.session_state.version
 labels = {
     "total_distance_km": "总距离（km）", "total_duration_s": "总用时（秒）",
@@ -174,8 +183,9 @@ labels = {
     "elevation_gain_m": "累计爬升（米）",
 }
 edited = {}
-with st.container(horizontal=True):
-    for key, label in labels.items():
+input_columns = st.columns(2)
+for index, (key, label) in enumerate(labels.items()):
+    with input_columns[index % 2].container():
         value = raw.get(key)
         edited[key] = st.text_input(label, value="" if value is None else str(value), key=f"{key}_{version}").strip() or None
 st.caption("空白表示未知。用时填写秒，例如 31 分钟填 1860；步幅如显示 95 cm，应填 0.95。")
@@ -184,6 +194,7 @@ rows = [{label: "" if row.get(key) is None else str(row[key]) for key, label in 
         for row in raw.get("splits", []) if isinstance(row, dict)]
 frame = pd.DataFrame(rows, columns=list(split_labels.values()), dtype=str)
 table = st.data_editor(frame, num_rows="dynamic", hide_index=True, key=f"splits_{version}", alt="可核对和修改的逐段跑步数据")
+st.caption("窄屏可在分段表内左右滑动查看全部列；全程汇总字段可在上方单独修改。")
 edited["splits"] = []
 for row in table.to_dict("records"):
     clean = {key: None if pd.isna(row[label]) or str(row[label]).strip() == "" else str(row[label]).strip()
@@ -326,15 +337,14 @@ if confirmed:
         st.info("本机尚无可比历史。先保存几次已确认跑步，或在下方手动上传上一条 JSON。")
 
 previous_upload = st.file_uploader("手动上传上一条 confirmed-run.json（优先于自动基线）",
-                                   type=["json"], key="previous_run")
+                                   type=["json"], key="previous_run", max_upload_size=RECORD_MIB)
 previous_raw = None
 baseline_for_report = None
 trend_for_report = None
 if confirmed:
     if previous_upload:
         try:
-            if previous_upload.size > 1_000_000:
-                raise ValueError("记录文件超过 1 MB。")
+            check_size(previous_upload.size, RECORD_MIB, "上次记录")
             previous_raw = json.loads(previous_upload.getvalue().decode("utf-8-sig"))
             validate_record(previous_raw)
             baseline_for_report = {"run_date": "手动上传", "purpose": "未标注", "record": previous_raw}

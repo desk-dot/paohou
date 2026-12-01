@@ -1,0 +1,31 @@
+AI automatically executed candidate package checks; not student personal evidence.
+SHA256 manifest and ZIP CRC: PASS
+COMMAND: python review_file.py examples/demo.json
+# 跑步复盘（本地规则版）
+
+统计口径：截图全程汇总。
+- 距离：2.50 km；用时：930 秒。
+- 平均配速：6:12 /km（用时 ÷ 距离）。
+- 全程步频：170 步/分钟。
+- 全程单步步幅：未提供。
+- 累计爬升：12 米。
+
+## 分段观察
+按已录入分段的距离等分，后半程比前半程慢 16.0 秒/km。跨分段边界按段内匀速估算。
+
+## 下一次如何复盘
+记录本次跑步目的、主观疲劳程度、是否停顿，以及天气和路况；下次在相似条件下比较配速与体感。
+单次记录不能确定变速原因，也不能据此判定体能退步、跑姿问题或伤病。步频和步幅不设统一达标值。
+缺少近期训练量和恢复情况时，不生成具体加量或高强度训练处方。
+
+## 数据待核对
+- 示例中的末段步频、步幅缺失；总用时与分段估算用时一致。
+- 全程平均步幅缺失；不据此判断跑姿。
+
+
+EXIT_CODE=0
+COMMAND: python review_file.py examples/cp4-missing.json
+
+错误：输入文件不存在或不是文件：examples\cp4-missing.json
+
+EXIT_CODE=1

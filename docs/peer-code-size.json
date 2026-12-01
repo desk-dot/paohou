@@ -1,0 +1,220 @@
+{
+  "definition": "code_lines排除空行、注释及模块/类/函数docstring；保留实际SQL、提示词等字符串常量。不是行业唯一有效代码定义。",
+  "totals": {
+    "program": {
+      "files": 20,
+      "physical_lines": 2959,
+      "code_lines": 2623
+    },
+    "tests": {
+      "files": 11,
+      "physical_lines": 1202,
+      "code_lines": 1030
+    },
+    "tools": {
+      "files": 2,
+      "physical_lines": 106,
+      "code_lines": 89
+    }
+  },
+  "files": [
+    {
+      "file": "agent.py",
+      "category": "program",
+      "physical_lines": 112,
+      "code_lines": 101
+    },
+    {
+      "file": "analysis_tools.py",
+      "category": "program",
+      "physical_lines": 274,
+      "code_lines": 237
+    },
+    {
+      "file": "bootstrap.py",
+      "category": "program",
+      "physical_lines": 84,
+      "code_lines": 73
+    },
+    {
+      "file": "case_storage.py",
+      "category": "program",
+      "physical_lines": 66,
+      "code_lines": 57
+    },
+    {
+      "file": "data_import.py",
+      "category": "program",
+      "physical_lines": 113,
+      "code_lines": 96
+    },
+    {
+      "file": "history_review.py",
+      "category": "program",
+      "physical_lines": 87,
+      "code_lines": 77
+    },
+    {
+      "file": "history_store.py",
+      "category": "program",
+      "physical_lines": 156,
+      "code_lines": 139
+    },
+    {
+      "file": "investigation.py",
+      "category": "program",
+      "physical_lines": 239,
+      "code_lines": 216
+    },
+    {
+      "file": "model_client.py",
+      "category": "program",
+      "physical_lines": 111,
+      "code_lines": 97
+    },
+    {
+      "file": "model_setup.py",
+      "category": "program",
+      "physical_lines": 33,
+      "code_lines": 29
+    },
+    {
+      "file": "review_file.py",
+      "category": "program",
+      "physical_lines": 77,
+      "code_lines": 58
+    },
+    {
+      "file": "screenshot_input.py",
+      "category": "program",
+      "physical_lines": 54,
+      "code_lines": 49
+    },
+    {
+      "file": "streamlit_app.py",
+      "category": "program",
+      "physical_lines": 462,
+      "code_lines": 442
+    },
+    {
+      "file": "tests/test_agent.py",
+      "category": "tests",
+      "physical_lines": 76,
+      "code_lines": 59
+    },
+    {
+      "file": "tests/test_analysis.py",
+      "category": "tests",
+      "physical_lines": 118,
+      "code_lines": 98
+    },
+    {
+      "file": "tests/test_app.py",
+      "category": "tests",
+      "physical_lines": 122,
+      "code_lines": 108
+    },
+    {
+      "file": "tests/test_delivery.py",
+      "category": "tests",
+      "physical_lines": 81,
+      "code_lines": 71
+    },
+    {
+      "file": "tests/test_history.py",
+      "category": "tests",
+      "physical_lines": 107,
+      "code_lines": 95
+    },
+    {
+      "file": "tests/test_input_feedback.py",
+      "category": "tests",
+      "physical_lines": 88,
+      "code_lines": 73
+    },
+    {
+      "file": "tests/test_investigation.py",
+      "category": "tests",
+      "physical_lines": 107,
+      "code_lines": 89
+    },
+    {
+      "file": "tests/test_review_file.py",
+      "category": "tests",
+      "physical_lines": 76,
+      "code_lines": 65
+    },
+    {
+      "file": "tests/test_workspace.py",
+      "category": "tests",
+      "physical_lines": 244,
+      "code_lines": 214
+    },
+    {
+      "file": "tests/test_workspace_app.py",
+      "category": "tests",
+      "physical_lines": 131,
+      "code_lines": 116
+    },
+    {
+      "file": "tests/test_workspace_cli.py",
+      "category": "tests",
+      "physical_lines": 52,
+      "code_lines": 42
+    },
+    {
+      "file": "tools/build_release.py",
+      "category": "tools",
+      "physical_lines": 58,
+      "code_lines": 48
+    },
+    {
+      "file": "tools/code_size.py",
+      "category": "tools",
+      "physical_lines": 48,
+      "code_lines": 41
+    },
+    {
+      "file": "training_analytics.py",
+      "category": "program",
+      "physical_lines": 215,
+      "code_lines": 187
+    },
+    {
+      "file": "upload_limits.py",
+      "category": "program",
+      "physical_lines": 23,
+      "code_lines": 18
+    },
+    {
+      "file": "workspace_backup.py",
+      "category": "program",
+      "physical_lines": 97,
+      "code_lines": 82
+    },
+    {
+      "file": "workspace_cli.py",
+      "category": "program",
+      "physical_lines": 91,
+      "code_lines": 78
+    },
+    {
+      "file": "workspace_service.py",
+      "category": "program",
+      "physical_lines": 100,
+      "code_lines": 79
+    },
+    {
+      "file": "workspace_store.py",
+      "category": "program",
+      "physical_lines": 229,
+      "code_lines": 196
+    },
+    {
+      "file": "workspace_ui.py",
+      "category": "program",
+      "physical_lines": 336,
+      "code_lines": 312
+    }
+  ]
+}

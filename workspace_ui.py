@@ -13,6 +13,7 @@ from training_analytics import (overview, filter_runs, period_series, calendar_d
                                 period_comparison, data_quality, route_summary, goal_progress)
 from workspace_backup import export_workspace, preview_backup, import_workspace
 from workspace_service import archive_period, advance_investigation, cancel_investigation
+from upload_limits import CSV_MIB, WORKSPACE_MIB
 
 PAGES = ["本次复盘", "训练总览", "跑步档案", "报告中心", "调查任务", "目标与观察", "导入与备份"]
 METRICS = {"distance_km": "累计距离（km）", "run_count": "跑步次数", "active_days": "活动天数",
@@ -60,11 +61,11 @@ def dashboard(store, config):
     purpose = st.selectbox("训练目的筛选", purposes, format_func=lambda x: x or "全部目的", key="dash_purpose")
     rows = filter_runs(history, start, end, purpose)
     summary = overview(rows)
-    with st.container(horizontal=True):
-        st.metric("全程跑量", f"{summary['distance_km']:.2f} km")
-        st.metric("记录次数", summary["full_run_count"])
-        st.metric("活动天数", summary["active_days"])
-        st.metric("累计用时", f"{summary['duration_minutes']:.0f} 分钟")
+    metric_columns = st.columns(2)
+    metric_columns[0].metric("全程跑量", f"{summary['distance_km']:.2f} km")
+    metric_columns[1].metric("记录次数", summary["full_run_count"])
+    metric_columns[0].metric("活动天数", summary["active_days"])
+    metric_columns[1].metric("累计用时", f"{summary['duration_minutes']:.0f} 分钟")
     if summary["partial_count"]:
         st.info(f"另有 {summary['partial_count']} 条部分分段记录，已与全程合计分开。")
     if not rows:
@@ -304,7 +305,8 @@ def transfers(store, config):
     st.subheader("批量导入CSV")
     st.caption("用时支持秒数、分:秒或时:分:秒。先预览并核对，有错误时整批不写入。模板含一条合成示例。")
     st.download_button("下载CSV模板", csv_template(), file_name="paohou-template.csv", mime="text/csv")
-    upload = st.file_uploader("选择CSV", type=["csv"], key="csv_upload")
+    upload = st.file_uploader("选择CSV", type=["csv"], key="csv_upload", max_upload_size=CSV_MIB,
+                              help="CSV最多5 MiB；预览不会写入日志。")
     if upload:
         preview = preview_csv(upload.getvalue())
         st.write(f"共{preview['total']}条，错误{len(preview['errors'])}条，文件内重复{preview['duplicates']}条。")
@@ -320,7 +322,8 @@ def transfers(store, config):
     st.subheader("整个工作台备份")
     st.caption("包含跑步、报告、调查快照、目标、观察清单；不包含API Key或截图。请自行妥善保存个人数据。")
     st.download_button("下载整个工作台备份", export_workspace(store), file_name="paohou-workspace.json", mime="application/json")
-    backup = st.file_uploader("恢复工作台备份", type=["json"], key="workspace_backup")
+    backup = st.file_uploader("恢复工作台备份", type=["json"], key="workspace_backup", max_upload_size=WORKSPACE_MIB,
+                              help="完整工作台备份最多30 MiB；与仅含跑步记录的旧历史备份不同。")
     if backup:
         preview = preview_backup(backup.getvalue())
         st.json(preview)

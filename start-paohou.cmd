@@ -1,29 +1,35 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+pushd "%~dp0"
+if errorlevel 1 goto no_directory
 
-if exist ".venv\Scripts\python.exe" goto ready
-py -3.10 --version >nul 2>nul
-if errorlevel 1 (
-    python -m venv .venv
-) else (
-    py -3.10 -m venv .venv
-)
-if errorlevel 1 goto failed
+".venv\Scripts\python.exe" -c "import sys,pathlib; assert sys.version_info >= (3,10); assert pathlib.Path(sys.prefix).resolve() == pathlib.Path('.venv').resolve()" >nul 2>nul
+if not errorlevel 1 goto existing_python
+py -3 -c "import sys; assert sys.version_info >= (3,10)" >nul 2>nul
+if not errorlevel 1 goto py_launcher
+python -c "import sys; assert sys.version_info >= (3,10)" >nul 2>nul
+if not errorlevel 1 goto system_python
+echo Python 3.10 or newer was not found. Install Python and enable Add Python to PATH.
+set "PAOHOU_EXIT=1"
+goto finish
 
-:ready
-".venv\Scripts\python.exe" -c "import streamlit; assert streamlit.__version__ == '1.65.0'" >nul 2>nul
-if not errorlevel 1 goto run
-".venv\Scripts\python.exe" -m pip install -r requirements.txt
-if errorlevel 1 goto failed
-
-:run
-".venv\Scripts\python.exe" -m streamlit run streamlit_app.py --server.address 127.0.0.1
-if errorlevel 1 goto failed
-exit /b 0
-
-:failed
-echo.
-echo Failed to start Paohou. Check that Python 3.10 or newer is installed and the first install can reach PyPI.
-pause
+:existing_python
+".venv\Scripts\python.exe" bootstrap.py %*
+goto result
+:py_launcher
+py -3 bootstrap.py %*
+goto result
+:system_python
+python bootstrap.py %*
+:result
+set "PAOHOU_EXIT=%errorlevel%"
+:finish
+popd
+if "%PAOHOU_EXIT%"=="0" exit /b 0
+echo Launch failed. Read the message above. Your run data stays in LOCALAPPDATA\Paohou.
+if not "%PAOHOU_NO_PAUSE%"=="1" pause
+exit /b %PAOHOU_EXIT%
+:no_directory
+echo Cannot open the program folder. Extract the complete ZIP before launching.
+if not "%PAOHOU_NO_PAUSE%"=="1" pause
 exit /b 1

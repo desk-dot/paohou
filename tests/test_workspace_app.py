@@ -84,6 +84,48 @@ class WorkspaceAppTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertEqual(len(self.store.list_reports(kind="period")), 1)
 
+    def test_upload_widgets_show_actual_limits(self):
+        app = self.app()
+        sizes = {w.proto.label: w.proto.max_upload_size_mb for w in app.get("file_uploader")}
+        self.assertEqual(sizes["已有确认数据 JSON（无需截图或模型）"], 1)
+        self.assertEqual(sizes["导入跑后历史备份 JSON"], 5)
+        self.assertEqual(sizes["上传同一次跑步的总览、分段配速及步频/步幅截图"], 10)
+        app.radio(key="workspace_page").set_value("导入与备份").run()
+        sizes = {w.proto.label: w.proto.max_upload_size_mb for w in app.get("file_uploader")}
+        self.assertEqual(sizes["选择CSV"], 5)
+        self.assertEqual(sizes["恢复工作台备份"], 30)
+
+    def test_graph_only_can_be_completed_manually_then_saved(self):
+        from screenshot_input import parse_extraction
+        import json
+        app = self.app()
+        app.session_state["record"] = parse_extraction({"content": json.dumps({"splits": [],
+            "chart_observations": [{"image": 1, "metric": "cadence", "trend": "中段波动",
+                                    "limitations": "无清晰平均值"}]})})
+        app.run()
+        self.assertFalse(app.exception)
+        self.assertTrue(any("无清晰平均值" in m.value for m in app.caption))
+        next(w for w in app.text_input if w.key and w.key.startswith("total_distance_km_")).set_value("2.5")
+        next(w for w in app.text_input if w.key and w.key.startswith("total_duration_s_")).set_value("930")
+        app.run()
+        next(w for w in app.checkbox if w.key.startswith("confirmed_")).check().run()
+        app.button(key="local").click().run()
+        self.assertFalse(app.exception)
+        saved = self.store.list_runs()[0]
+        self.assertEqual(saved["metrics"]["average_pace"], "6:12")
+        self.assertTrue(any("中段波动" in note for note in saved["record"]["uncertainties"]))
+
+    def test_connection_test_runs_only_on_click_and_displays_failure(self):
+        from model_client import ModelError
+        with mock.patch("model_setup.ModelClient") as client:
+            app = self.app()
+            client.assert_not_called()
+            client.return_value.chat.side_effect = ModelError("HTTP 401：请重新填写密钥")
+            app.button(key="test_model_connection").click().run()
+            self.assertEqual(client.return_value.chat.call_count, 1)
+            self.assertFalse(app.exception)
+            self.assertTrue(any("重新填写密钥" in m.value for m in app.error))
+
 
 if __name__ == "__main__":
     unittest.main()
