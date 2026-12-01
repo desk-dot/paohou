@@ -1,0 +1,100 @@
+test_bad_extraction_is_reported (test_agent.AgentTests) ... ok
+test_calls_metrics_before_review (test_agent.AgentTests) ... ok
+test_comparison_calls_tool_before_explanation (test_agent.AgentTests) ... ok
+test_comparison_rejects_ungrounded_or_unknown_tool (test_agent.AgentTests) ... ok
+test_config_rejects_insecure_url (test_agent.AgentTests) ... ok
+test_extraction_fences_and_missing_values (test_agent.AgentTests) ... ok
+test_invalid_tool_arguments (test_agent.AgentTests) ... ok
+test_ungrounded_answers_reach_limit (test_agent.AgentTests) ... ok
+test_unknown_tool_cannot_execute (test_agent.AgentTests) ... ok
+test_bad_values_rejected (test_analysis.AnalysisTests) ... ok
+test_compare_count_and_invalid_record_boundaries (test_analysis.AnalysisTests) ... ok
+test_compare_different_distance_flags_comparability (test_analysis.AnalysisTests) ... ok
+test_compare_identical_runs_and_missing_field (test_analysis.AnalysisTests) ... ok
+test_compare_mixed_scope_is_flagged (test_analysis.AnalysisTests) ... ok
+test_compare_tolerance_boundary_and_outside (test_analysis.AnalysisTests) ... ok
+test_keep_pace_and_rounding (test_analysis.AnalysisTests) ... ok
+test_mismatched_splits_preserve_full_totals (test_analysis.AnalysisTests) ... ok
+test_missing_gain_does_not_become_zero (test_analysis.AnalysisTests) ... ok
+test_no_mixing_partial_summary_with_split_totals (test_analysis.AnalysisTests) ... ok
+test_pace_question_card_does_not_treat_resolved_note_as_warning (test_analysis.AnalysisTests) ... ok
+test_pace_question_card_separates_change_from_comparability (test_analysis.AnalysisTests) ... ok
+test_summary_only (test_analysis.AnalysisTests) ... ok
+test_weighted_pace_and_partial_final_kilometer (test_analysis.AnalysisTests) ... ok
+test_confirmed_run_is_saved_and_survives_app_restart (test_app.AppTests) ... 2026-12-01 19:39:42.681 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 19:39:58.518 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_demo_confirmation_and_stale_report (test_app.AppTests) ... 2026-12-01 19:39:59.600 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_history_baseline_generates_offline_review (test_app.AppTests) ... 2026-12-01 19:40:02.939 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_invalid_distance_shows_error (test_app.AppTests) ... 2026-12-01 19:40:04.982 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_investigation_pause_resume_and_edit_invalidation (test_app.AppTests) ... 2026-12-01 19:40:06.883 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_manual_entry_can_be_saved_without_model (test_app.AppTests) ... 2026-12-01 19:40:12.638 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_three_history_runs_show_trend_without_model (test_app.AppTests) ... 2026-12-01 19:40:15.167 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_bad_backup_does_not_partially_import (test_history.HistoryTests) ... ok
+test_context_difference_is_reported_without_causal_claim (test_history.HistoryTests) ... ok
+test_saved_run_survives_restart_and_backup_round_trip (test_history.HistoryTests) ... ok
+test_selects_same_purpose_and_near_distance_before_recent (test_history.HistoryTests) ... ok
+test_shipped_history_example_exercises_trend (test_history.HistoryTests) ... ok
+test_three_run_median_and_offline_report (test_history.HistoryTests) ... ok
+test_adaptive_search_compare_pause_resume_and_grounded_finish (test_investigation.InvestigationTests) ... ok
+test_budget_and_failures_preserve_exportable_trace (test_investigation.InvestigationTests) ... ok
+test_future_and_distance_mismatch_excluded_and_inputs_frozen (test_investigation.InvestigationTests) ... ok
+test_malformed_tool_response_fails_without_crashing (test_investigation.InvestigationTests) ... ok
+test_model_can_choose_trend_instead_of_single_comparison (test_investigation.InvestigationTests) ... ok
+test_no_history_finishes_with_explicit_evidence (test_investigation.InvestigationTests) ... ok
+test_plain_answer_cannot_bypass_tools (test_investigation.InvestigationTests) ... ok
+test_unknown_tool_and_wrong_types_never_execute (test_investigation.InvestigationTests) ... ok
+test_unseen_id_and_fabricated_citation_are_rejected (test_investigation.InvestigationTests) ... ok
+test_existing_target_survives_check_write_race (test_review_file.ReviewFileTests)
+存在性检查通过后目标才被其他进程创建：x 模式兜底，拒绝覆盖。 ... ok
+test_process_missing_input_creates_no_report (test_review_file.ReviewFileTests) ... ok
+test_process_prints_review (test_review_file.ReviewFileTests) ... ok
+test_process_refuses_existing_and_same_output (test_review_file.ReviewFileTests) ... ok
+test_write_new_file (test_review_file.ReviewFileTests) ... ok
+test_agent_queries_goals_and_observation_feedback (test_workspace.WorkspaceTests) ... ok
+test_aggregates_weight_by_distance_and_separate_partial_scope (test_workspace.WorkspaceTests) ... ok
+test_backup_round_trip_and_repeat_restore_are_non_destructive (test_workspace.WorkspaceTests) ... ok
+test_bad_backup_rolls_back_entire_import (test_workspace.WorkspaceTests) ... ok
+test_calendar_includes_zero_days_and_week_crosses_year (test_workspace.WorkspaceTests) ... ok
+test_cancellation_preserves_visible_history (test_workspace.WorkspaceTests) ... ok
+test_case_resumes_after_new_store_with_no_secret_or_reasoning_persisted (test_workspace.WorkspaceTests) ... ok
+test_chinese_csv_and_formula_protection (test_workspace.WorkspaceTests) ... ok
+test_csv_preview_atomic_import_and_duplicate_skip (test_workspace.WorkspaceTests) ... ok
+test_csv_rejects_ambiguous_headers_and_bad_duration (test_workspace.WorkspaceTests) ... ok
+test_current_and_future_runs_excluded_from_investigation_history (test_workspace.WorkspaceTests) ... ok
+test_generate_saves_run_and_report_idempotently (test_workspace.WorkspaceTests) ... ok
+test_goal_archiving_preserves_history (test_workspace.WorkspaceTests) ... ok
+test_goal_progress_counts_only_full_records_and_dates (test_workspace.WorkspaceTests) ... ok
+test_invalid_goals_and_empty_completed_observations_rejected (test_workspace.WorkspaceTests) ... ok
+test_migrates_existing_history_without_losing_runs (test_workspace.WorkspaceTests) ... ok
+test_numeric_text_representation_does_not_duplicate_run (test_workspace.WorkspaceTests) ... ok
+test_quality_routes_filters_and_cohort_minimum (test_workspace.WorkspaceTests) ... ok
+test_report_snapshot_survives_edit_and_delete (test_workspace.WorkspaceTests) ... ok
+test_split_statistics_are_distance_weighted (test_workspace.WorkspaceTests) ... ok
+test_stale_window_cannot_overwrite_or_invoke_model (test_workspace.WorkspaceTests) ... ok
+test_zero_baseline_percentage_is_unknown (test_workspace.WorkspaceTests) ... ok
+test_empty_workspace_pages_render_without_current_run (test_workspace_app.WorkspaceAppTests) ... 2026-12-01 19:40:27.014 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_generate_auto_saves_and_report_visible_after_restart (test_workspace_app.WorkspaceAppTests) ... 2026-12-01 19:40:29.532 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 19:40:32.294 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_goal_creation_and_stage_report_workflow (test_workspace_app.WorkspaceAppTests) ... 2026-12-01 19:40:33.533 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_library_load_returns_to_editor_and_keeps_id (test_workspace_app.WorkspaceAppTests) ... 2026-12-01 19:40:36.064 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_task_resumes_from_archive_and_accepts_observation (test_workspace_app.WorkspaceAppTests) ... 2026-12-01 19:40:38.133 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_existing_output_is_never_overwritten (test_workspace_cli.WorkspaceCliTests) ... ok
+test_invalid_import_exits_nonzero_and_does_not_create_database (test_workspace_cli.WorkspaceCliTests) ... ok
+test_preview_then_commit_then_backup_restore (test_workspace_cli.WorkspaceCliTests) ... ok
+
+----------------------------------------------------------------------
+Ran 80 tests in 63.683s
+
+OK

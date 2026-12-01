@@ -15,6 +15,9 @@ from investigation import start_case, run_case, export_case, case_markdown
 from analysis_tools import calculate_metrics, compare_runs, local_review, pace_question_card, validate_record
 from history_review import comparable_history, context_notes, offline_comparison_report, recent_pace
 from history_store import DuplicateRunError, HistoryStore
+from workspace_store import WorkspaceStore
+from workspace_service import ensure_run, archive_review, new_investigation, advance_investigation
+from workspace_ui import PAGES, render_workspace
 from model_client import ModelClient, ModelError, extract_record
 
 st.set_page_config(page_title="跑后 · Keep 跑步复盘", page_icon=":material/directions_run:", layout="wide")
@@ -22,7 +25,7 @@ for key, default in {"record": None, "version": 0, "report": None, "source": "",
                      "loaded_metadata": {}, "current_history_id": None}.items():
     st.session_state.setdefault(key, default)
 
-history_store = HistoryStore()
+history_store = WorkspaceStore()
 try:
     history_rows = history_store.list_runs()
 except (OSError, sqlite3.Error, ValueError) as exc:
@@ -30,7 +33,7 @@ except (OSError, sqlite3.Error, ValueError) as exc:
     history_rows = []
 
 st.title("跑后 · 跑步复盘工作台")
-st.caption("确认一次跑步 → 保存到本机日志 → 自动对照相近距离的历史记录")
+st.caption("记录跑步 · 长期追踪 · 带证据复盘 · 把观察带到下一次")
 
 with st.sidebar:
     st.subheader("模型连接")
@@ -54,6 +57,14 @@ def load_record(record, source, *, metadata=None, history_id=None):
     st.session_state.source = source
     st.session_state.loaded_metadata = metadata or {}
     st.session_state.current_history_id = history_id
+
+
+if st.session_state.get("navigate_to"):
+    st.session_state.workspace_page = st.session_state.pop("navigate_to")
+page = st.sidebar.radio("工作台", PAGES, key="workspace_page")
+if page != "本次复盘":
+    render_workspace(page, history_store, (base_url, api_key, review_model))
+    st.stop()
 
 
 st.subheader("1 · 导入一次跑步")
@@ -226,6 +237,7 @@ if record["splits"]:
 
 confirmed = st.checkbox("我已对照原图核对数据，并了解以上缺失或不一致提示", key=f"confirmed_{signature}_{version}")
 st.subheader("3 · 保存并生成复盘")
+st.caption("确认后点击生成复盘或开始调查，会自动保存本次跑步；成功生成的报告自动进入报告中心。")
 if confirmed:
     save_label = "更新本机跑步日志" if st.session_state.current_history_id is not None else "保存到本机跑步日志"
     if st.button(save_label, key="save_history"):
@@ -248,13 +260,27 @@ with st.container(horizontal=True):
     local = st.button("生成本地复盘", disabled=not confirmed, key="local")
     online = st.button("生成 AI 复盘", type="primary", disabled=not confirmed, key="online")
 if local and confirmed:
-    st.session_state.report = {"signature": signature, "text": local_review(metrics), "trace": [{"step": "local_analysis", "result": metrics}]}
+    try:
+        text = local_review(metrics)
+        trace = [{"step": "local_analysis", "result": metrics}]
+        run_id, report_id = archive_review(history_store, raw=edited, metadata=metadata,
+                                           text=text, trace=trace, kind="local",
+                                           run_id=st.session_state.current_history_id)
+        st.session_state.current_history_id = run_id
+        st.session_state.report = {"signature": signature, "text": text, "trace": trace}
+        st.success("本次跑步和复盘报告已自动保存。")
+    except (ValueError, OSError, sqlite3.Error) as exc:
+        st.error(f"保存失败：{exc}")
 if online and confirmed:
     try:
+        st.session_state.current_history_id = ensure_run(history_store, edited, metadata, st.session_state.current_history_id)
         with st.spinner("正在调用分析工具并生成复盘…"):
             text, trace = review_run(ModelClient(base_url, api_key, review_model), edited, context)
+        archive_review(history_store, raw=edited, metadata=metadata, text=text, trace=trace,
+                       kind="ai", run_id=st.session_state.current_history_id, model=review_model)
         st.session_state.report = {"signature": signature, "text": "# AI 跑步复盘（请结合体感判断）\n\n" + text, "trace": trace}
-    except ModelError as exc:
+        st.success("跑步和AI报告已保存到本机。")
+    except (ModelError, ValueError, OSError, sqlite3.Error) as exc:
         st.error(str(exc))
         st.session_state.report = None
 result = st.session_state.report
@@ -357,7 +383,10 @@ if previous_raw is not None and confirmed:
                         ModelClient(base_url, api_key, review_model), previous_raw, edited, context)
                 st.session_state.compare_report = {"signature": compare_signature,
                                                    "text": text, "trace": trace}
-            except ModelError as exc:
+                archive_review(history_store, raw=edited, metadata=metadata, text=text, trace=trace,
+                               kind="comparison", run_id=st.session_state.current_history_id, model=review_model)
+                st.success("比较报告已归档到报告中心。")
+            except (ModelError, ValueError, OSError, sqlite3.Error) as exc:
                 st.error(str(exc))
                 st.session_state.compare_report = None
         compare_result = st.session_state.get("compare_report")
@@ -372,18 +401,24 @@ st.subheader("5 · 让 Agent 调查一个问题")
 st.caption("Agent 自行选择历史检索、逐次比较与趋势工具；必要时向你追问，回答后继续调查。")
 goal = st.text_input("你希望调查什么？", value="这次跑步与近期同类记录相比有什么变化？下次应记录什么来进一步核对？", key="case_goal")
 case_consent = st.checkbox("允许调查 Agent 向所填模型服务发送本次数据、补充背景和检索到的历史摘要", key="case_consent")
-case_signature = hashlib.sha256(json.dumps([signature, history_rows, goal], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+case_signature = hashlib.sha256(json.dumps([signature, goal], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 if st.session_state.get("case_signature") != case_signature:
     st.session_state.pop("investigation", None)
     st.session_state.case_signature = case_signature
-if st.button("开始自主调查", key="start_case", disabled=not confirmed or not case_consent or not goal.strip()):
+if st.button("开始自主调查", key="start_case", disabled=not confirmed or not case_consent or not goal.strip()) and confirmed and case_consent:
     try:
         client = ModelClient(base_url, api_key, review_model)
-        case = start_case(edited, metadata, history_rows, goal, context)
+        case, ident, revision, run_id = new_investigation(
+            history_store, edited, metadata, goal, context, st.session_state.current_history_id,
+            model=review_model, service=base_url)
+        st.session_state.current_history_id = run_id
+        st.session_state.case_id = ident
+        st.session_state.case_revision = revision
         st.session_state.investigation = case
         with st.spinner("Agent 正在选择工具并核对证据；需要补充时会暂停…"):
-            run_case(client, case)
-    except (ModelError, ValueError) as exc:
+            st.session_state.case_revision = advance_investigation(history_store, client, case, ident, revision)
+        st.success("调查进度已自动保存，可在“调查任务”页面继续或查看。")
+    except (ModelError, ValueError, OSError, sqlite3.Error) as exc:
         st.error(str(exc))
 case = st.session_state.get("investigation")
 if case and confirmed and case_consent:
@@ -393,9 +428,11 @@ if case and confirmed and case_consent:
         if st.button("回答并继续调查", key="resume_case", disabled=not answer.strip()):
             try:
                 with st.spinner("Agent 正在结合你的补充继续核对…"):
-                    run_case(ModelClient(base_url, api_key, review_model), case, answer)
+                    st.session_state.case_revision = advance_investigation(
+                        history_store, ModelClient(base_url, api_key, review_model), case,
+                        st.session_state.case_id, st.session_state.case_revision, answer)
                 st.rerun()
-            except (ModelError, ValueError) as exc:
+            except (ModelError, ValueError, OSError, sqlite3.Error) as exc:
                 st.error(str(exc))
     elif case["status"] == "failed":
         st.error(case["error"])
