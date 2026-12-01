@@ -1,0 +1,56 @@
+{
+  "format": "paohou-history-v1",
+  "runs": [
+    {
+      "run_date": "2026-11-01",
+      "purpose": "轻松跑",
+      "effort": 4,
+      "route": "示例公园环线",
+      "weather": "示例：晴",
+      "record": {
+        "source": "人工构造的历史示例，非真实 Keep 记录",
+        "total_distance_km": 2.5,
+        "total_duration_s": 900,
+        "cadence_spm": 170,
+        "step_length_m": null,
+        "elevation_gain_m": 12,
+        "splits": [],
+        "uncertainties": []
+      }
+    },
+    {
+      "run_date": "2026-11-08",
+      "purpose": "轻松跑",
+      "effort": 4,
+      "route": "示例公园环线",
+      "weather": "示例：阴",
+      "record": {
+        "source": "人工构造的历史示例，非真实 Keep 记录",
+        "total_distance_km": 2.5,
+        "total_duration_s": 910,
+        "cadence_spm": 169,
+        "step_length_m": null,
+        "elevation_gain_m": 12,
+        "splits": [],
+        "uncertainties": []
+      }
+    },
+    {
+      "run_date": "2026-11-15",
+      "purpose": "轻松跑",
+      "effort": 5,
+      "route": "示例公园环线",
+      "weather": "示例：雨",
+      "record": {
+        "source": "人工构造的历史示例，非真实 Keep 记录",
+        "total_distance_km": 2.5,
+        "total_duration_s": 920,
+        "cadence_spm": 168,
+        "step_length_m": null,
+        "elevation_gain_m": 12,
+        "splits": [],
+        "uncertainties": []
+      }
+    }
+  ]
+}

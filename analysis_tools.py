@@ -116,6 +116,140 @@ def calculate_metrics(record):
     }
 
 
+COMPARE_FIELDS = ("average_pace", "cadence_spm", "step_length_m", "elevation_gain_m")
+COMPARE_LABELS = {"average_pace": "均配速", "cadence_spm": "步频",
+                  "step_length_m": "步幅", "elevation_gain_m": "爬升"}
+_METRIC_KEY = {"average_pace": "average_pace_s_per_km"}
+
+
+def _compare_tolerances(metrics):
+    """Engineering tolerances per field; None when the field is missing."""
+    pace = None if metrics["average_pace_s_per_km"] is None else \
+        max(5, metrics["duration_s"] * 0.01) / metrics["distance_km"]
+    cadence = metrics["cadence_spm"]
+    step = metrics["step_length_m"]
+    gain = metrics["elevation_gain_m"]
+    return {
+        "average_pace": pace,
+        "cadence_spm": None if cadence is None else max(1, cadence * 0.01),
+        "step_length_m": None if step is None else max(0.01, step * 0.01),
+        "elevation_gain_m": None if gain is None else max(1, gain * 0.05),
+    }
+
+
+def _clean_number(value):
+    value = round(value, 3)
+    return int(value) if value == int(value) else value
+
+
+def compare_runs(raw_runs):
+    """Compare 2–20 confirmed run records pairwise using per-run tolerances.
+
+    Verdict is "close" when the absolute difference does not exceed the sum of
+    both runs' tolerances, "unknown" when either side is missing, otherwise
+    "different". These are engineering tolerances, not sports-science thresholds.
+    """
+    if not isinstance(raw_runs, (list, tuple)) or not 2 <= len(raw_runs) <= 20:
+        raise ValueError("compare_runs 需要 2 到 20 条已确认记录")
+    runs = []
+    for index, raw in enumerate(raw_runs, 1):
+        metrics = calculate_metrics(validate_record(raw))
+        runs.append({"metrics": metrics, "summary": {
+            "index": index,
+            "distance_km": metrics["distance_km"],
+            "average_pace": metrics["average_pace"],
+            "average_pace_s_per_km": metrics["average_pace_s_per_km"],
+            "second_minus_first_half_s_per_km": metrics["second_minus_first_half_s_per_km"],
+            "cadence_spm": metrics["cadence_spm"],
+            "step_length_m": metrics["step_length_m"],
+            "elevation_gain_m": metrics["elevation_gain_m"],
+            "scope": metrics["scope"],
+            "warnings": list(metrics["warnings"]),
+            "tolerances": _compare_tolerances(metrics),
+        }})
+    comparisons = {field: [] for field in COMPARE_FIELDS}
+    notes = ["前后半程差没有定义工程容差，仅返回数值，不参与 close/unknown 判定。",
+             "记录未包含路线、天气、训练目的与体感；指标差异不能单独解释变化原因。"]
+    for position_a in range(len(runs)):
+        for position_b in range(position_a + 1, len(runs)):
+            run_a, run_b = runs[position_a], runs[position_b]
+            pair = [run_a["summary"]["index"], run_b["summary"]["index"]]
+            distance_a = run_a["summary"]["distance_km"]
+            distance_b = run_b["summary"]["distance_km"]
+            if abs(distance_a - distance_b) > min(distance_a, distance_b) * 0.1:
+                notes.append(f"第 {pair[0]} 次与第 {pair[1]} 次距离相差超过较短距离的 10%，"
+                             "配速比较需结合训练目的核对。")
+            if run_a["metrics"]["scope"] != run_b["metrics"]["scope"]:
+                notes.append(f"第 {pair[0]} 次与第 {pair[1]} 次统计口径不同"
+                             f"（{run_a['metrics']['scope']} vs {run_b['metrics']['scope']}），"
+                             "均配速相关比较仅供参考。")
+            for field in COMPARE_FIELDS:
+                value_a = run_a["metrics"][_METRIC_KEY.get(field, field)]
+                value_b = run_b["metrics"][_METRIC_KEY.get(field, field)]
+                tol_a = run_a["summary"]["tolerances"][field]
+                tol_b = run_b["summary"]["tolerances"][field]
+                if None in (value_a, value_b, tol_a, tol_b):
+                    comparisons[field].append({"pair": pair, "delta": None, "verdict": "unknown"})
+                    notes.append(f"第 {pair[0]} 次与第 {pair[1]} 次有一方缺少{COMPARE_LABELS[field]}，比较标记为 unknown。")
+                else:
+                    verdict = "close" if abs(value_a - value_b) <= tol_a + tol_b else "different"
+                    comparisons[field].append({"pair": pair,
+                                               "delta": _clean_number(abs(value_a - value_b)),
+                                               "verdict": verdict})
+    for run in runs:
+        index = run["summary"]["index"]
+        if run["metrics"]["second_minus_first_half_s_per_km"] is None:
+            notes.append(f"第 {index} 次分段不足 2 段，前后半程差未计算。")
+        if run["summary"]["warnings"]:
+            notes.append(f"第 {index} 次有 {len(run['summary']['warnings'])} 条数据警告，比较前请先核对。")
+    return {"count": len(runs), "runs": [run["summary"] for run in runs],
+            "comparisons": comparisons, "comparability_notes": notes}
+
+
+def pace_question_card(comparison):
+    """Answer one narrow question from a two-run comparison: did recorded pace change?
+
+    This is an evidence card, not a judgement about fitness or why pace changed.
+    """
+    if comparison["count"] != 2:
+        raise ValueError("配速问题卡只接受两条跑步记录")
+    previous, current = comparison["runs"]
+    before = previous["average_pace_s_per_km"]
+    after = current["average_pace_s_per_km"]
+    pace = comparison["comparisons"]["average_pace"][0]
+    threshold = (previous["tolerances"]["average_pace"]
+                 + current["tolerances"]["average_pace"])
+    limits = []
+    if abs(previous["distance_km"] - current["distance_km"]) > min(
+            previous["distance_km"], current["distance_km"]) * 0.1:
+        limits.append("两次距离相差超过较短距离的 10%")
+    if previous["scope"] != current["scope"]:
+        limits.append("两次统计口径不同")
+    pace_warning_prefixes = ("全程距离或用时缺失", "分段距离之和与全程距离不一致",
+                             "分段推算用时与总用时不一致")
+    pace_warnings = [warning for run in (previous, current)
+                     for warning in run["warnings"]
+                     if warning.startswith(pace_warning_prefixes)]
+    if pace_warnings:
+        limits.append("至少一条记录有配速相关的数据警告")
+    if limits:
+        status = "limited"
+        answer = "记录可计算配速差，但暂不判定两次是否可比。"
+    elif pace["verdict"] == "close":
+        status = "within_tolerance"
+        answer = "两次记录的均配速差未超过工程容差。"
+    else:
+        status = "changed"
+        answer = "两次记录的均配速差超过工程容差。"
+    direction = "快" if after < before else "慢" if after > before else "相同"
+    observation = (f"上次 {previous['average_pace']}，本次 {current['average_pace']}；"
+                   f"本次记录配速{direction} {abs(after - before):.1f} 秒/km，"
+                   f"合并工程容差 {threshold:.1f} 秒/km。")
+    return {"question": "这次记录的均配速与上次相比变了吗？", "status": status,
+            "answer": answer, "observation": observation, "limits": limits,
+            "next_check": "下次同时记录路线、天气、训练目的和主观体感，才能讨论变化可能与什么有关。"}
+
+
 def local_review(metrics):
     """Transparent fallback: observations, no invented physiology or prescriptions."""
     def display(value, unit):

@@ -1,5 +1,5 @@
 import unittest
-from agent import review_run
+from agent import compare_review, review_run
 from model_client import ModelClient, ModelError, extract_record
 
 
@@ -21,6 +21,19 @@ def tool_call(name="analyze_run", arguments="{}"):
 
 
 class AgentTests(unittest.TestCase):
+    def test_comparison_calls_tool_before_explanation(self):
+        client = FakeClient([tool_call("compare_confirmed_runs"), {"content": "两次均配速相同，原因未知。"}])
+        a = {"total_distance_km": 5, "total_duration_s": 1500}
+        text, trace = compare_review(client, a, a)
+        self.assertIn("原因未知", text)
+        self.assertEqual(trace[1]["result"]["comparisons"]["average_pace"][0]["verdict"], "close")
+        self.assertEqual(client.messages[1][-1]["role"], "tool")
+
+    def test_comparison_rejects_ungrounded_or_unknown_tool(self):
+        a = {"total_distance_km": 5, "total_duration_s": 1500}
+        client = FakeClient([tool_call("run_shell"), {"content": "两次相同"}] * 2)
+        with self.assertRaises(ModelError):
+            compare_review(client, a, a)
     def test_calls_metrics_before_review(self):
         client = FakeClient([tool_call(), {"content": "结果为 6:00 /km"}])
         review, trace = review_run(client, {"total_distance_km": 5, "total_duration_s": 1800})

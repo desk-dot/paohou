@@ -9,3 +9,5 @@ private/
 uploads/
 outputs/
 *.log
+*.sqlite3
+*.sqlite3-*
