@@ -1,0 +1,53 @@
+test_all_new_empty_pages_render_without_model_configuration (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:01.875 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_checkpoint_verify_and_integrity_buttons (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:11.658 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_create_plan_repeat_preview_commit_and_restart (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:15.490 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 21:36:18.563 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_daily_record_form_persists_unknowns_and_updates_same_day (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:19.971 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_empty_submodes_and_upload_limits (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:22.950 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_gear_creation_annotation_and_usage_workflow (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:27.342 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_inbox_invalid_draft_correct_confirm_and_reopen (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:32.186 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 21:36:35.746 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_invalid_plan_reports_error_without_persisting (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:37.174 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_preferences_opt_in_survives_restart (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:38.763 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 21:36:40.701 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_recycle_restore_retains_stable_identity (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:42.464 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_saved_collection_is_dynamic_and_filter_controls_restore (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:45.129 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_session_completion_requires_confirmation_and_updates_plan (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:49.350 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_study_creation_and_annual_archive_render_with_samples (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:52.377 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 21:36:58.224 Serialization of dataframe to Arrow table was unsuccessful. Applying automatic fixes for column types to make the dataframe Arrow-compatible.
+Traceback (most recent call last):
+  File "D:\year 2\跑后_Agent运行包\paohou-agent\.venv\lib\site-packages\streamlit\dataframe_util.py", line 957, in convert_pandas_df_to_arrow_table
+    return pa.Table.from_pandas(df, preserve_index=preserve_index)
+  File "pyarrow/table.pxi", line 4769, in pyarrow.lib.Table.from_pandas
+  File "D:\year 2\跑后_Agent运行包\paohou-agent\.venv\lib\site-packages\pyarrow\pandas_compat.py", line 656, in dataframe_to_arrays
+    arrays = [convert_column(c, f)
+  File "D:\year 2\跑后_Agent运行包\paohou-agent\.venv\lib\site-packages\pyarrow\pandas_compat.py", line 656, in <listcomp>
+    arrays = [convert_column(c, f)
+  File "D:\year 2\跑后_Agent运行包\paohou-agent\.venv\lib\site-packages\pyarrow\pandas_compat.py", line 644, in convert_column
+    raise e
+  File "D:\year 2\跑后_Agent运行包\paohou-agent\.venv\lib\site-packages\pyarrow\pandas_compat.py", line 638, in convert_column
+    result = pa.array(col, type=type_, from_pandas=True, safe=safe)
+  File "pyarrow/array.pxi", line 408, in pyarrow.lib.array
+  File "pyarrow/array.pxi", line 91, in pyarrow.lib._ndarray_to_array
+  File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status
+pyarrow.lib.ArrowInvalid: ("Could not convert '5:00' with type str: tried to convert to double", 'Conversion failed for column 数值 with type object')
+ok
+test_weekly_draft_then_finalize_and_view_immutable_report (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:36:58.757 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 60.935s
+
+OK

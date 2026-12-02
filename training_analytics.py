@@ -7,7 +7,7 @@ from analysis_tools import calculate_metrics, validate_record, format_pace
 from workspace_store import validate_goal, day_field
 
 
-FULL_SCOPE = "截图全程汇总"
+FULL_SCOPE = "已确认全程汇总"
 
 
 def filter_runs(history, start=None, end=None, purpose="", route="", full_only=False):

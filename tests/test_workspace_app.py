@@ -28,7 +28,7 @@ class WorkspaceAppTests(unittest.TestCase):
     def test_empty_workspace_pages_render_without_current_run(self):
         app = self.app()
         for page in ["训练总览", "跑步档案", "报告中心", "调查任务", "目标与观察", "导入与备份", "本次复盘"]:
-            app.radio(key="workspace_page").set_value(page).run()
+            app.selectbox(key="workspace_page").set_value(page).run()
             self.assertFalse(app.exception, page)
 
     def test_generate_auto_saves_and_report_visible_after_restart(self):
@@ -40,17 +40,17 @@ class WorkspaceAppTests(unittest.TestCase):
         self.assertEqual(len(self.store.list_runs()), 1)
         self.assertEqual(len(self.store.list_reports()), 1)
         restarted = self.app()
-        restarted.radio(key="workspace_page").set_value("报告中心").run()
+        restarted.selectbox(key="workspace_page").set_value("报告中心").run()
         self.assertFalse(restarted.exception)
         self.assertTrue(any("本地规则版" in m.value for m in restarted.markdown))
 
     def test_library_load_returns_to_editor_and_keeps_id(self):
         ident = self.store.add(RAW, **META)
         app = self.app()
-        app.radio(key="workspace_page").set_value("跑步档案").run()
+        app.selectbox(key="workspace_page").set_value("跑步档案").run()
         app.button(key="library_load").click().run()
         self.assertFalse(app.exception)
-        self.assertEqual(app.radio(key="workspace_page").value, "本次复盘")
+        self.assertEqual(app.selectbox(key="workspace_page").value, "本次复盘")
         self.assertEqual(app.session_state["current_history_id"], ident)
 
     def test_task_resumes_from_archive_and_accepts_observation(self):
@@ -58,7 +58,7 @@ class WorkspaceAppTests(unittest.TestCase):
         advance_investigation(self.store, FakeClient([call("inspect_current"), call("search_history"),
                                                      call("ask_runner", question="是否停顿？")]), case, ident, revision)
         app = self.app()
-        app.radio(key="workspace_page").set_value("调查任务").run()
+        app.selectbox(key="workspace_page").set_value("调查任务").run()
         self.assertFalse(app.exception)
         self.assertTrue(app.button(key="task_resume").disabled)
         next(w for w in app.text_area if w.key.startswith("task_answer_")).set_value("没有").run()
@@ -74,12 +74,12 @@ class WorkspaceAppTests(unittest.TestCase):
     def test_goal_creation_and_stage_report_workflow(self):
         self.store.add(RAW, **META)
         app = self.app()
-        app.radio(key="workspace_page").set_value("目标与观察").run()
+        app.selectbox(key="workspace_page").set_value("目标与观察").run()
         next(w for w in app.text_input if w.label == "目标名称").set_value("本月记录目标")
         next(w for w in app.button if w.label == "创建目标").click().run()
         self.assertFalse(app.exception)
         self.assertEqual(len(self.store.list_goals()), 1)
-        app.radio(key="workspace_page").set_value("训练总览").run()
+        app.selectbox(key="workspace_page").set_value("训练总览").run()
         app.button(key="save_period").click().run()
         self.assertFalse(app.exception)
         self.assertEqual(len(self.store.list_reports(kind="period")), 1)
@@ -90,7 +90,7 @@ class WorkspaceAppTests(unittest.TestCase):
         self.assertEqual(sizes["已有确认数据 JSON（无需截图或模型）"], 1)
         self.assertEqual(sizes["导入跑后历史备份 JSON"], 5)
         self.assertEqual(sizes["上传同一次跑步的总览、分段配速及步频/步幅截图"], 10)
-        app.radio(key="workspace_page").set_value("导入与备份").run()
+        app.selectbox(key="workspace_page").set_value("导入与备份").run()
         sizes = {w.proto.label: w.proto.max_upload_size_mb for w in app.get("file_uploader")}
         self.assertEqual(sizes["选择CSV"], 5)
         self.assertEqual(sizes["恢复工作台备份"], 30)

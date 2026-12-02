@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -55,6 +56,7 @@ def main(argv=None):
     parser.add_argument("--check", action="store_true", help="Check environment without installing or starting")
     parser.add_argument("--prepare", action="store_true", help="Prepare environment, then exit")
     parser.add_argument("--skip-install", action="store_true", help="Only create/check Python environment")
+    parser.add_argument("--demo", action="store_true", help="Use an isolated synthetic demonstration workspace")
     args = parser.parse_args(argv)
     project = Path(__file__).resolve().parent
     try:
@@ -73,8 +75,17 @@ def main(argv=None):
         if args.prepare or args.skip_install:
             print("Environment ready.")
             return 0
+        environment = os.environ.copy()
+        if args.demo:
+            from demo_workspace import create_demo
+            folder = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "PaohouDemo-v3"
+            target = folder / "runs.sqlite3"
+            if not target.exists():
+                print(json.dumps(create_demo(target), ensure_ascii=True), flush=True)
+            environment.update(PAOHOU_DATA_DIR=str(folder), PAOHOU_DEMO="1")
+            print(f"Synthetic demonstration only. Separate database: {target}", flush=True)
         return subprocess.run([str(interpreter), "-m", "streamlit", "run", str(project / "streamlit_app.py"),
-                               "--server.address", "127.0.0.1"], cwd=project).returncode
+                               "--server.address", "127.0.0.1"], cwd=project, env=environment).returncode
     except (RuntimeError, OSError) as exc:
         print(f"Paohou could not start: {exc}", file=sys.stderr)
         return 1

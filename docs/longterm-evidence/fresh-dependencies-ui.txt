@@ -1,0 +1,12 @@
+test_all_new_empty_pages_render_without_model_configuration (test_longterm_app.LongTermAppTests) ... 2026-12-02 13:34:35.993 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_study_creation_and_annual_archive_render_with_samples (test_longterm_app.LongTermAppTests) ... 2026-12-02 13:34:41.656 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_generate_auto_saves_and_report_visible_after_restart (test_workspace_app.WorkspaceAppTests) ... 2026-12-02 13:34:45.742 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 13:34:47.432 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 12.093s
+
+OK

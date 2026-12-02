@@ -1,0 +1,15 @@
+test_default_snapshot_omits_diary_and_equipment (test_longterm_agent.LongTermAgentTests) ... ok
+test_explicit_consent_includes_summary_but_not_daily_note (test_longterm_agent.LongTermAgentTests) ... ok
+test_new_tools_are_declared_and_unknown_writes_are_rejected (test_longterm_agent.LongTermAgentTests) ... ok
+test_old_workspace_and_old_cases_remain_supported (test_longterm_agent.LongTermAgentTests) ... ok
+test_only_previous_final_weekly_focus_becomes_followup (test_longterm_agent.LongTermAgentTests) ... ok
+test_persistence_excludes_provider_credentials_and_reasoning (test_longterm_agent.LongTermAgentTests) ... ok
+test_readonly_tool_returns_a_copy_and_does_not_change_store (test_longterm_agent.LongTermAgentTests) ... ok
+test_snapshot_bounds_plans_and_ignores_future_and_completed_plans (test_longterm_agent.LongTermAgentTests) ... ok
+test_snapshot_survives_pause_restart_and_later_plan_edit (test_longterm_agent.LongTermAgentTests) ... ok
+test_tools_enforce_consent_even_if_imported_payload_contains_data (test_longterm_agent.LongTermAgentTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 6.618s
+
+OK

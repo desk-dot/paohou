@@ -1,0 +1,20 @@
+test_dateline_short_arc_and_identical_points (test_activity_files.GPXTests) ... ok
+test_disconnected_segments_do_not_bridge_coordinates (test_activity_files.GPXTests) ... ok
+test_entities_including_utf16_are_blocked (test_activity_files.GPXTests) ... ok
+test_interpolated_splits_conserve_distance_and_time (test_activity_files.GPXTests) ... ok
+test_invalid_coordinates_and_root_are_rejected (test_activity_files.GPXTests) ... ok
+test_known_equator_distance_and_elapsed (test_activity_files.GPXTests) ... ok
+test_large_sampling_gap_is_not_claimed_as_moving_time (test_activity_files.GPXTests) ... ok
+test_manual_duration_cannot_reuse_elapsed_splits (test_activity_files.GPXTests) ... ok
+test_missing_time_preserves_distance_and_leaves_duration_unknown (test_activity_files.GPXTests) ... ok
+test_missing_timezone_and_malformed_time_are_rejected (test_activity_files.GPXTests) ... ok
+test_namespace_free_track_and_offset_timestamps (test_activity_files.GPXTests) ... ok
+test_non_increasing_time_with_motion_is_rejected (test_activity_files.GPXTests) ... ok
+test_point_and_file_limits (test_activity_files.GPXTests) ... ok
+test_user_timezone_selects_date_without_changing_elapsed (test_activity_files.GPXTests) ... ok
+test_full_offline_import_requires_confirmation_and_persists_no_coordinates (test_activity_files.GPXWorkflowTests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.415s
+
+OK

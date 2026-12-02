@@ -1,0 +1,412 @@
+{
+  "definition": "code_lines排除空行、注释及模块/类/函数docstring；保留实际SQL、提示词等字符串常量。不是行业唯一有效代码定义。",
+  "totals": {
+    "program": {
+      "files": 38,
+      "physical_lines": 6750,
+      "code_lines": 6009
+    },
+    "tests": {
+      "files": 24,
+      "physical_lines": 3286,
+      "code_lines": 2884
+    },
+    "tools": {
+      "files": 3,
+      "physical_lines": 178,
+      "code_lines": 153
+    }
+  },
+  "files": [
+    {
+      "file": "activity_files.py",
+      "category": "program",
+      "physical_lines": 195,
+      "code_lines": 171
+    },
+    {
+      "file": "agent.py",
+      "category": "program",
+      "physical_lines": 112,
+      "code_lines": 101
+    },
+    {
+      "file": "analysis_tools.py",
+      "category": "program",
+      "physical_lines": 274,
+      "code_lines": 237
+    },
+    {
+      "file": "backup_ui.py",
+      "category": "program",
+      "physical_lines": 146,
+      "code_lines": 134
+    },
+    {
+      "file": "bootstrap.py",
+      "category": "program",
+      "physical_lines": 95,
+      "code_lines": 84
+    },
+    {
+      "file": "case_storage.py",
+      "category": "program",
+      "physical_lines": 68,
+      "code_lines": 59
+    },
+    {
+      "file": "data_import.py",
+      "category": "program",
+      "physical_lines": 113,
+      "code_lines": 96
+    },
+    {
+      "file": "demo_workspace.py",
+      "category": "program",
+      "physical_lines": 112,
+      "code_lines": 99
+    },
+    {
+      "file": "history_review.py",
+      "category": "program",
+      "physical_lines": 87,
+      "code_lines": 77
+    },
+    {
+      "file": "history_store.py",
+      "category": "program",
+      "physical_lines": 156,
+      "code_lines": 139
+    },
+    {
+      "file": "import_ui.py",
+      "category": "program",
+      "physical_lines": 191,
+      "code_lines": 175
+    },
+    {
+      "file": "import_workbench.py",
+      "category": "program",
+      "physical_lines": 268,
+      "code_lines": 240
+    },
+    {
+      "file": "insights_ui.py",
+      "category": "program",
+      "physical_lines": 151,
+      "code_lines": 138
+    },
+    {
+      "file": "investigation.py",
+      "category": "program",
+      "physical_lines": 244,
+      "code_lines": 221
+    },
+    {
+      "file": "longterm_agent.py",
+      "category": "program",
+      "physical_lines": 80,
+      "code_lines": 73
+    },
+    {
+      "file": "longterm_backup.py",
+      "category": "program",
+      "physical_lines": 324,
+      "code_lines": 294
+    },
+    {
+      "file": "longterm_cli.py",
+      "category": "program",
+      "physical_lines": 312,
+      "code_lines": 293
+    },
+    {
+      "file": "longterm_models.py",
+      "category": "program",
+      "physical_lines": 240,
+      "code_lines": 191
+    },
+    {
+      "file": "longterm_store.py",
+      "category": "program",
+      "physical_lines": 333,
+      "code_lines": 299
+    },
+    {
+      "file": "longterm_ui.py",
+      "category": "program",
+      "physical_lines": 22,
+      "code_lines": 17
+    },
+    {
+      "file": "longterm_ui_common.py",
+      "category": "program",
+      "physical_lines": 87,
+      "code_lines": 65
+    },
+    {
+      "file": "model_client.py",
+      "category": "program",
+      "physical_lines": 111,
+      "code_lines": 97
+    },
+    {
+      "file": "model_setup.py",
+      "category": "program",
+      "physical_lines": 33,
+      "code_lines": 29
+    },
+    {
+      "file": "organizer_ui.py",
+      "category": "program",
+      "physical_lines": 270,
+      "code_lines": 250
+    },
+    {
+      "file": "personal_insights.py",
+      "category": "program",
+      "physical_lines": 255,
+      "code_lines": 225
+    },
+    {
+      "file": "planning.py",
+      "category": "program",
+      "physical_lines": 284,
+      "code_lines": 247
+    },
+    {
+      "file": "planning_ui.py",
+      "category": "program",
+      "physical_lines": 214,
+      "code_lines": 198
+    },
+    {
+      "file": "review_file.py",
+      "category": "program",
+      "physical_lines": 77,
+      "code_lines": 58
+    },
+    {
+      "file": "run_organizer.py",
+      "category": "program",
+      "physical_lines": 256,
+      "code_lines": 228
+    },
+    {
+      "file": "screenshot_input.py",
+      "category": "program",
+      "physical_lines": 54,
+      "code_lines": 49
+    },
+    {
+      "file": "streamlit_app.py",
+      "category": "program",
+      "physical_lines": 469,
+      "code_lines": 449
+    },
+    {
+      "file": "tests/longterm_fixtures.py",
+      "category": "tests",
+      "physical_lines": 34,
+      "code_lines": 25
+    },
+    {
+      "file": "tests/test_activity_files.py",
+      "category": "tests",
+      "physical_lines": 161,
+      "code_lines": 139
+    },
+    {
+      "file": "tests/test_agent.py",
+      "category": "tests",
+      "physical_lines": 76,
+      "code_lines": 59
+    },
+    {
+      "file": "tests/test_analysis.py",
+      "category": "tests",
+      "physical_lines": 118,
+      "code_lines": 98
+    },
+    {
+      "file": "tests/test_app.py",
+      "category": "tests",
+      "physical_lines": 122,
+      "code_lines": 108
+    },
+    {
+      "file": "tests/test_delivery.py",
+      "category": "tests",
+      "physical_lines": 81,
+      "code_lines": 71
+    },
+    {
+      "file": "tests/test_demo_workflow.py",
+      "category": "tests",
+      "physical_lines": 123,
+      "code_lines": 114
+    },
+    {
+      "file": "tests/test_history.py",
+      "category": "tests",
+      "physical_lines": 107,
+      "code_lines": 95
+    },
+    {
+      "file": "tests/test_import_workbench.py",
+      "category": "tests",
+      "physical_lines": 155,
+      "code_lines": 135
+    },
+    {
+      "file": "tests/test_input_feedback.py",
+      "category": "tests",
+      "physical_lines": 88,
+      "code_lines": 73
+    },
+    {
+      "file": "tests/test_investigation.py",
+      "category": "tests",
+      "physical_lines": 107,
+      "code_lines": 89
+    },
+    {
+      "file": "tests/test_longterm_agent.py",
+      "category": "tests",
+      "physical_lines": 126,
+      "code_lines": 113
+    },
+    {
+      "file": "tests/test_longterm_app.py",
+      "category": "tests",
+      "physical_lines": 264,
+      "code_lines": 240
+    },
+    {
+      "file": "tests/test_longterm_backup.py",
+      "category": "tests",
+      "physical_lines": 230,
+      "code_lines": 205
+    },
+    {
+      "file": "tests/test_longterm_cli.py",
+      "category": "tests",
+      "physical_lines": 182,
+      "code_lines": 166
+    },
+    {
+      "file": "tests/test_longterm_store.py",
+      "category": "tests",
+      "physical_lines": 208,
+      "code_lines": 184
+    },
+    {
+      "file": "tests/test_personal_insights.py",
+      "category": "tests",
+      "physical_lines": 181,
+      "code_lines": 161
+    },
+    {
+      "file": "tests/test_planning.py",
+      "category": "tests",
+      "physical_lines": 192,
+      "code_lines": 171
+    },
+    {
+      "file": "tests/test_release_verification.py",
+      "category": "tests",
+      "physical_lines": 81,
+      "code_lines": 70
+    },
+    {
+      "file": "tests/test_review_file.py",
+      "category": "tests",
+      "physical_lines": 76,
+      "code_lines": 65
+    },
+    {
+      "file": "tests/test_run_organizer.py",
+      "category": "tests",
+      "physical_lines": 147,
+      "code_lines": 131
+    },
+    {
+      "file": "tests/test_workspace.py",
+      "category": "tests",
+      "physical_lines": 244,
+      "code_lines": 214
+    },
+    {
+      "file": "tests/test_workspace_app.py",
+      "category": "tests",
+      "physical_lines": 131,
+      "code_lines": 116
+    },
+    {
+      "file": "tests/test_workspace_cli.py",
+      "category": "tests",
+      "physical_lines": 52,
+      "code_lines": 42
+    },
+    {
+      "file": "tools/build_release.py",
+      "category": "tools",
+      "physical_lines": 58,
+      "code_lines": 48
+    },
+    {
+      "file": "tools/code_size.py",
+      "category": "tools",
+      "physical_lines": 48,
+      "code_lines": 41
+    },
+    {
+      "file": "tools/verify_release.py",
+      "category": "tools",
+      "physical_lines": 72,
+      "code_lines": 64
+    },
+    {
+      "file": "training_analytics.py",
+      "category": "program",
+      "physical_lines": 215,
+      "code_lines": 187
+    },
+    {
+      "file": "upload_limits.py",
+      "category": "program",
+      "physical_lines": 23,
+      "code_lines": 18
+    },
+    {
+      "file": "workspace_backup.py",
+      "category": "program",
+      "physical_lines": 121,
+      "code_lines": 104
+    },
+    {
+      "file": "workspace_cli.py",
+      "category": "program",
+      "physical_lines": 91,
+      "code_lines": 78
+    },
+    {
+      "file": "workspace_service.py",
+      "category": "program",
+      "physical_lines": 102,
+      "code_lines": 81
+    },
+    {
+      "file": "workspace_store.py",
+      "category": "program",
+      "physical_lines": 229,
+      "code_lines": 196
+    },
+    {
+      "file": "workspace_ui.py",
+      "category": "program",
+      "physical_lines": 336,
+      "code_lines": 312
+    }
+  ]
+}

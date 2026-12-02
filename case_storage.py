@@ -8,7 +8,7 @@ from history_store import _prepare
 FIELDS = ("status", "current", "metadata", "history", "goal", "rounds", "calls",
           "questions", "candidates", "seen_ids", "evidence", "trace", "pending_id",
           "question", "report", "error", "context", "goals", "observations",
-          "model_name", "service_url", "source_run_id")
+          "model_name", "service_url", "source_run_id", "longterm")
 
 
 def persistent_case(case):
@@ -43,6 +43,8 @@ def persistent_case(case):
         if not isinstance(ids, list) or not ids or any(i not in case["evidence"] for i in ids):
             raise ValueError("调查报告引用的证据不存在")
     result = copy.deepcopy({key: case[key] for key in FIELDS if key in case})
+    if not isinstance(result.get("longterm", {}), dict):
+        raise ValueError("长期调查快照格式错误")
     # Messages may contain provider reasoning fields; persist neither messages nor credentials.
     return result
 

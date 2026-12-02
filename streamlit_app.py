@@ -16,6 +16,8 @@ from analysis_tools import calculate_metrics, compare_runs, local_review, pace_q
 from history_review import comparable_history, context_notes, offline_comparison_report, recent_pace
 from history_store import DuplicateRunError, HistoryStore
 from workspace_store import WorkspaceStore
+from longterm_store import LongTermStore
+from longterm_ui import SCREENS, render_longterm
 from workspace_service import ensure_run, archive_review, new_investigation, advance_investigation
 from workspace_ui import PAGES, render_workspace
 from model_client import ModelClient, ModelError, extract_record
@@ -28,7 +30,7 @@ for key, default in {"record": None, "version": 0, "report": None, "source": "",
                      "loaded_metadata": {}, "current_history_id": None}.items():
     st.session_state.setdefault(key, default)
 
-history_store = WorkspaceStore()
+history_store = LongTermStore()
 try:
     history_rows = history_store.list_runs()
 except (OSError, sqlite3.Error, ValueError) as exc:
@@ -36,6 +38,8 @@ except (OSError, sqlite3.Error, ValueError) as exc:
     history_rows = []
 
 st.title("跑后 · 跑步复盘工作台")
+if os.environ.get("PAOHOU_DEMO") == "1":
+    st.info("当前是独立的合成演示工作台。数据全部为人工构造，不是真实训练证据；正常使用请关闭后双击 start-paohou.cmd。")
 st.caption("记录跑步 · 长期追踪 · 带证据复盘 · 把观察带到下一次")
 
 with st.sidebar:
@@ -58,7 +62,10 @@ def load_record(record, source, *, metadata=None, history_id=None):
 
 if st.session_state.get("navigate_to"):
     st.session_state.workspace_page = st.session_state.pop("navigate_to")
-page = st.sidebar.radio("工作台", PAGES, key="workspace_page")
+page = st.sidebar.selectbox("工作台", PAGES + list(SCREENS), key="workspace_page")
+if page in SCREENS:
+    render_longterm(page, history_store)
+    st.stop()
 if page != "本次复盘":
     render_workspace(page, history_store, (base_url, api_key, review_model))
     st.stop()
@@ -213,7 +220,7 @@ loaded_metadata = st.session_state.loaded_metadata
 date_default = date.fromisoformat(loaded_metadata["run_date"]) if loaded_metadata.get("run_date") else date.today()
 run_day = st.date_input("跑步日期", value=date_default, key=f"run_date_{version}")
 purpose_options = ["未标注", "轻松跑", "节奏跑", "间歇训练", "长距离", "恢复跑", "比赛", "其他"]
-purpose_default = loaded_metadata.get("purpose", "未标注")
+purpose_default = loaded_metadata.get("purpose", history_store.profile()["default_purpose"])
 purpose = st.selectbox("训练目的", purpose_options,
                        index=purpose_options.index(purpose_default) if purpose_default in purpose_options else 0,
                        key=f"purpose_{version}")
@@ -410,7 +417,7 @@ if previous_raw is not None and confirmed:
 st.subheader("5 · 让 Agent 调查一个问题")
 st.caption("Agent 自行选择历史检索、逐次比较与趋势工具；必要时向你追问，回答后继续调查。")
 goal = st.text_input("你希望调查什么？", value="这次跑步与近期同类记录相比有什么变化？下次应记录什么来进一步核对？", key="case_goal")
-case_consent = st.checkbox("允许调查 Agent 向所填模型服务发送本次数据、补充背景和检索到的历史摘要", key="case_consent")
+case_consent = st.checkbox("允许调查 Agent 发送本次数据、历史、计划和观察摘要；每日记录/装备依使用偏好授权", key="case_consent")
 case_signature = hashlib.sha256(json.dumps([signature, goal], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 if st.session_state.get("case_signature") != case_signature:
     st.session_state.pop("investigation", None)

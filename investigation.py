@@ -5,6 +5,7 @@ import json
 from analysis_tools import calculate_metrics, compare_runs, validate_record
 from history_review import comparable_history, context_notes, recent_pace
 from model_client import ModelError
+from longterm_agent import TOOL_DESCRIPTIONS, execute_longterm
 
 
 def tool(name, description, properties=None, required=None):
@@ -46,6 +47,8 @@ next_observation 给下一次要记录的字段与核对方法；不得下诊断
 SYSTEM += """\n如问题涉及近期跑量，调用 inspect_period；涉及分段稳定性，调用 inspect_splits。
 涉及个人目标、上次观察反馈时，调用 inspect_goals、inspect_observations；缺字段时可查 inspect_quality。
 这些能力都是描述性统计，不把统计变化解释为因果、健康诊断或训练处方。"""
+TOOLS.extend(tool(name, description) for name, description in TOOL_DESCRIPTIONS.items())
+SYSTEM += "\n长期计划、每日记录、装备、观察研究和周复盘跟进可通过相应inspect工具核对。未授权或无快照时必须说明未知，不能代用户改计划或记录。"
 
 
 def start_case(raw, metadata, history, goal, context=""):
@@ -77,6 +80,8 @@ def _execute(case, name, args):
             raise ValueError("参数类型、长度或内容不合法")
     if name == "inspect_current":
         return calculate_metrics(validate_record(case["current"]))
+    if name in TOOL_DESCRIPTIONS:
+        return execute_longterm(case, name)
     if name in ("inspect_period", "inspect_quality", "inspect_splits", "inspect_cohort", "inspect_goals", "inspect_observations"):
         from training_analytics import period_comparison, data_quality, split_profile, matched_cohort, goal_progress
         # Include this run once when computing aggregate progress; history excludes it.

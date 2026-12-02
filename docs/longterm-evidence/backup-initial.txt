@@ -1,0 +1,23 @@
+test_active_backup_does_not_resurrect_a_locally_deleted_run (test_longterm_backup.LongTermBackupTests) ... ok
+test_archived_gear_and_plan_links_are_valid_in_full_backup (test_longterm_backup.LongTermBackupTests) ... ok
+test_backup_preserves_report_snapshot_and_recoverable_run_versions (test_longterm_backup.LongTermBackupTests) ... ok
+test_checkpoint_hash_detects_changed_file_before_restore (test_longterm_backup.LongTermBackupTests) ... ok
+test_checkpoint_rejects_path_traversal_and_unknown_name (test_longterm_backup.LongTermBackupTests) ... ok
+test_deleted_run_is_backupable_and_restores_into_trash (test_longterm_backup.LongTermBackupTests) ... ok
+test_full_roundtrip_preserves_stable_links_and_pending_work (test_longterm_backup.LongTermBackupTests) ... ok
+test_health_checks_structure_and_counts_without_external_calls (test_longterm_backup.LongTermBackupTests) ... ok
+test_invalid_entity_number_and_revision_are_rejected (test_longterm_backup.LongTermBackupTests) ... ok
+test_invalid_relationship_rejects_whole_bundle_before_target_write (test_longterm_backup.LongTermBackupTests) ... ok
+test_missing_checkpoint_remains_visible_as_missing_receipt (test_longterm_backup.LongTermBackupTests) ... ok
+test_missing_or_duplicate_registry_identity_is_rejected (test_longterm_backup.LongTermBackupTests) ... ok
+test_old_workspace_backup_remains_supported_separately (test_longterm_backup.LongTermBackupTests) ... ok
+test_plan_conflict_that_breaks_incoming_session_rolls_back_merge (test_longterm_backup.LongTermBackupTests) ... ok
+test_repeat_restore_adds_no_records_entities_or_history (test_longterm_backup.LongTermBackupTests) ... ok
+test_restore_keeps_local_entity_edit_instead_of_overwriting (test_longterm_backup.LongTermBackupTests) ... ok
+test_restore_keeps_newer_local_run_and_reports_conflict (test_longterm_backup.LongTermBackupTests) ... ok
+test_target_existing_record_with_other_uid_is_reused_and_links_remapped (test_longterm_backup.LongTermBackupTests) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 28.208s
+
+OK

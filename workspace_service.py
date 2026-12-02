@@ -65,6 +65,8 @@ def new_investigation(store, raw, metadata, goal, context, run_id=None, model=""
     case = start_case(raw, metadata, history, goal, context)
     case.update(source_run_id=run_id, goals=store.list_goals(), observations=store.list_observations(),
                 context=context[:4000], model_name=model, service_url=service)
+    from longterm_agent import freeze_longterm
+    case["longterm"] = freeze_longterm(store, metadata["run_date"])
     ident, revision = store.save_case(case)
     return case, ident, revision, run_id
 

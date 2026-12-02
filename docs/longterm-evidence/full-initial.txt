@@ -1,0 +1,295 @@
+test_dateline_short_arc_and_identical_points (test_activity_files.GPXTests) ... ok
+test_disconnected_segments_do_not_bridge_coordinates (test_activity_files.GPXTests) ... ok
+test_entities_including_utf16_are_blocked (test_activity_files.GPXTests) ... ok
+test_interpolated_splits_conserve_distance_and_time (test_activity_files.GPXTests) ... ok
+test_invalid_coordinates_and_root_are_rejected (test_activity_files.GPXTests) ... ok
+test_known_equator_distance_and_elapsed (test_activity_files.GPXTests) ... ok
+test_large_sampling_gap_is_not_claimed_as_moving_time (test_activity_files.GPXTests) ... ok
+test_manual_duration_cannot_reuse_elapsed_splits (test_activity_files.GPXTests) ... ok
+test_missing_time_preserves_distance_and_leaves_duration_unknown (test_activity_files.GPXTests) ... ok
+test_missing_timezone_and_malformed_time_are_rejected (test_activity_files.GPXTests) ... ok
+test_namespace_free_track_and_offset_timestamps (test_activity_files.GPXTests) ... ok
+test_non_increasing_time_with_motion_is_rejected (test_activity_files.GPXTests) ... ok
+test_point_and_file_limits (test_activity_files.GPXTests) ... ok
+test_user_timezone_selects_date_without_changing_elapsed (test_activity_files.GPXTests) ... ok
+test_full_offline_import_requires_confirmation_and_persists_no_coordinates (test_activity_files.GPXWorkflowTests) ... ok
+test_bad_extraction_is_reported (test_agent.AgentTests) ... ok
+test_calls_metrics_before_review (test_agent.AgentTests) ... ok
+test_comparison_calls_tool_before_explanation (test_agent.AgentTests) ... ok
+test_comparison_rejects_ungrounded_or_unknown_tool (test_agent.AgentTests) ... ok
+test_config_rejects_insecure_url (test_agent.AgentTests) ... ok
+test_extraction_fences_and_missing_values (test_agent.AgentTests) ... ok
+test_invalid_tool_arguments (test_agent.AgentTests) ... ok
+test_ungrounded_answers_reach_limit (test_agent.AgentTests) ... ok
+test_unknown_tool_cannot_execute (test_agent.AgentTests) ... ok
+test_bad_values_rejected (test_analysis.AnalysisTests) ... ok
+test_compare_count_and_invalid_record_boundaries (test_analysis.AnalysisTests) ... ok
+test_compare_different_distance_flags_comparability (test_analysis.AnalysisTests) ... ok
+test_compare_identical_runs_and_missing_field (test_analysis.AnalysisTests) ... ok
+test_compare_mixed_scope_is_flagged (test_analysis.AnalysisTests) ... ok
+test_compare_tolerance_boundary_and_outside (test_analysis.AnalysisTests) ... ok
+test_keep_pace_and_rounding (test_analysis.AnalysisTests) ... ok
+test_mismatched_splits_preserve_full_totals (test_analysis.AnalysisTests) ... ok
+test_missing_gain_does_not_become_zero (test_analysis.AnalysisTests) ... ok
+test_no_mixing_partial_summary_with_split_totals (test_analysis.AnalysisTests) ... ok
+test_pace_question_card_does_not_treat_resolved_note_as_warning (test_analysis.AnalysisTests) ... ok
+test_pace_question_card_separates_change_from_comparability (test_analysis.AnalysisTests) ... ok
+test_summary_only (test_analysis.AnalysisTests) ... ok
+test_weighted_pace_and_partial_final_kilometer (test_analysis.AnalysisTests) ... ok
+test_confirmed_run_is_saved_and_survives_app_restart (test_app.AppTests) ... 2026-12-01 21:40:41.769 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 21:40:52.919 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_demo_confirmation_and_stale_report (test_app.AppTests) ... 2026-12-01 21:40:53.791 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_history_baseline_generates_offline_review (test_app.AppTests) ... 2026-12-01 21:40:57.524 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_invalid_distance_shows_error (test_app.AppTests) ... 2026-12-01 21:40:59.872 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_investigation_pause_resume_and_edit_invalidation (test_app.AppTests) ... 2026-12-01 21:41:02.012 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_manual_entry_can_be_saved_without_model (test_app.AppTests) ... 2026-12-01 21:41:08.406 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_three_history_runs_show_trend_without_model (test_app.AppTests) ... 2026-12-01 21:41:11.377 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_fresh_and_broken_environment_after_relocation (test_delivery.LauncherTests) ... ok
+test_package_excludes_even_tracked_private_files_and_protects_existing_zip (test_delivery.ReleaseTests) ... ok
+test_demo_repeats_for_a_different_date_without_calendar_assumptions (test_demo_workflow.DemoWorkflowTests) ... ok
+test_full_journey_correct_import_followup_agent_and_restore (test_demo_workflow.DemoWorkflowTests) ... ok
+test_seed_failure_does_not_publish_partial_database (test_demo_workflow.DemoWorkflowTests) ... ok
+test_synthetic_seed_is_complete_isolated_and_never_overwrites (test_demo_workflow.DemoWorkflowTests) ... ok
+test_bad_backup_does_not_partially_import (test_history.HistoryTests) ... ok
+test_context_difference_is_reported_without_causal_claim (test_history.HistoryTests) ... ok
+test_saved_run_survives_restart_and_backup_round_trip (test_history.HistoryTests) ... ok
+test_selects_same_purpose_and_near_distance_before_recent (test_history.HistoryTests) ... ok
+test_shipped_history_example_exercises_trend (test_history.HistoryTests) ... ok
+test_three_run_median_and_offline_report (test_history.HistoryTests) ... ok
+test_commit_requires_explicit_review_confirmation (test_import_workbench.ImportWorkbenchTests) ... ok
+test_committed_draft_cannot_be_replayed_as_new_import (test_import_workbench.ImportWorkbenchTests) ... ok
+test_correcting_draft_invalidates_stale_commit_revision (test_import_workbench.ImportWorkbenchTests) ... ok
+test_csv_wrong_row_width_is_not_silently_truncated (test_import_workbench.ImportWorkbenchTests) ... ok
+test_custom_columns_and_explicit_units_convert_without_guessing (test_import_workbench.ImportWorkbenchTests) ... ok
+test_duplicate_headers_and_duplicate_column_mapping_are_rejected (test_import_workbench.ImportWorkbenchTests) ... ok
+test_existing_and_batch_semantic_duplicates_reuse_stable_record (test_import_workbench.ImportWorkbenchTests) ... ok
+test_ignored_drafts_keep_reason_and_exportable_audit (test_import_workbench.ImportWorkbenchTests) ... ok
+test_invalid_row_blocks_entire_commit_and_preserves_queue (test_import_workbench.ImportWorkbenchTests) ... ok
+test_invalid_values_are_staged_for_correction_not_logged (test_import_workbench.ImportWorkbenchTests) ... ok
+test_json_accepts_single_list_and_legacy_history_without_current_date_guess (test_import_workbench.ImportWorkbenchTests) ... ok
+test_json_rejects_workspace_wrong_shape_and_over_limit (test_import_workbench.ImportWorkbenchTests) ... ok
+test_preview_does_not_add_import_entities_or_running_records (test_import_workbench.ImportWorkbenchTests) ... ok
+test_reopen_preserves_pending_queue_and_corrected_values (test_import_workbench.ImportWorkbenchTests) ... ok
+test_unknown_csv_columns_can_be_ignored_by_explicit_mapping (test_import_workbench.ImportWorkbenchTests) ... ok
+test_utf8_bom_and_chinese_encoding_are_supported (test_import_workbench.ImportWorkbenchTests) ... ok
+test_exact_limit_accepted_and_one_byte_over_rejected (test_input_feedback.InputLimitTests) ... ok
+test_image_count_single_and_batch_limits (test_input_feedback.InputLimitTests) ... ok
+test_full_endpoint_rejected_before_request (test_input_feedback.ModelFailureTests) ... ok
+test_http_errors_give_actions_without_server_body_or_key (test_input_feedback.ModelFailureTests) ... ok
+test_timeout_and_network_failure_offer_offline_path (test_input_feedback.ModelFailureTests) ... ok
+test_bad_observations_fail_with_clear_error (test_input_feedback.ScreenshotTests) ... ok
+test_curve_estimates_and_missing_sources_are_not_exact_metrics (test_input_feedback.ScreenshotTests) ... ok
+test_curve_observations_survive_without_usable_totals (test_input_feedback.ScreenshotTests) ... ok
+test_printed_summary_on_chart_can_be_edited (test_input_feedback.ScreenshotTests) ... ok
+test_adaptive_search_compare_pause_resume_and_grounded_finish (test_investigation.InvestigationTests) ... ok
+test_budget_and_failures_preserve_exportable_trace (test_investigation.InvestigationTests) ... ok
+test_future_and_distance_mismatch_excluded_and_inputs_frozen (test_investigation.InvestigationTests) ... ok
+test_malformed_tool_response_fails_without_crashing (test_investigation.InvestigationTests) ... ok
+test_model_can_choose_trend_instead_of_single_comparison (test_investigation.InvestigationTests) ... ok
+test_no_history_finishes_with_explicit_evidence (test_investigation.InvestigationTests) ... ok
+test_plain_answer_cannot_bypass_tools (test_investigation.InvestigationTests) ... ok
+test_unknown_tool_and_wrong_types_never_execute (test_investigation.InvestigationTests) ... ok
+test_unseen_id_and_fabricated_citation_are_rejected (test_investigation.InvestigationTests) ... ok
+test_default_snapshot_omits_diary_and_equipment (test_longterm_agent.LongTermAgentTests) ... ok
+test_explicit_consent_includes_summary_but_not_daily_note (test_longterm_agent.LongTermAgentTests) ... ok
+test_new_tools_are_declared_and_unknown_writes_are_rejected (test_longterm_agent.LongTermAgentTests) ... ok
+test_old_workspace_and_old_cases_remain_supported (test_longterm_agent.LongTermAgentTests) ... ok
+test_only_previous_final_weekly_focus_becomes_followup (test_longterm_agent.LongTermAgentTests) ... ok
+test_persistence_excludes_provider_credentials_and_reasoning (test_longterm_agent.LongTermAgentTests) ... ok
+test_readonly_tool_returns_a_copy_and_does_not_change_store (test_longterm_agent.LongTermAgentTests) ... ok
+test_snapshot_bounds_plans_and_ignores_future_and_completed_plans (test_longterm_agent.LongTermAgentTests) ... ok
+test_snapshot_survives_pause_restart_and_later_plan_edit (test_longterm_agent.LongTermAgentTests) ... ok
+test_tools_enforce_consent_even_if_imported_payload_contains_data (test_longterm_agent.LongTermAgentTests) ... ok
+test_all_new_empty_pages_render_without_model_configuration (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:43:56.408 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_checkpoint_verify_and_integrity_buttons (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:44:01.373 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_create_plan_repeat_preview_commit_and_restart (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:44:05.148 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 21:44:08.592 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_daily_record_form_persists_unknowns_and_updates_same_day (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:44:09.961 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_empty_submodes_and_upload_limits (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:44:12.721 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_gear_creation_annotation_and_usage_workflow (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:44:17.463 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_inbox_invalid_draft_correct_confirm_and_reopen (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:44:22.400 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 21:44:25.928 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_invalid_plan_reports_error_without_persisting (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:44:27.308 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_preferences_opt_in_survives_restart (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:44:29.117 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 21:44:30.826 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_recycle_restore_retains_stable_identity (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:44:32.403 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_saved_collection_is_dynamic_and_filter_controls_restore (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:44:35.262 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_session_completion_requires_confirmation_and_updates_plan (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:44:39.440 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_study_creation_and_annual_archive_render_with_samples (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:44:42.505 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_weekly_draft_then_finalize_and_view_immutable_report (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:44:45.545 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_active_backup_does_not_resurrect_a_locally_deleted_run (test_longterm_backup.LongTermBackupTests) ... ok
+test_archived_gear_and_plan_links_are_valid_in_full_backup (test_longterm_backup.LongTermBackupTests) ... ok
+test_backup_preserves_report_snapshot_and_recoverable_run_versions (test_longterm_backup.LongTermBackupTests) ... ok
+test_base_entity_conflict_keeps_local_and_is_reported (test_longterm_backup.LongTermBackupTests) ... ok
+test_checkpoint_hash_detects_changed_file_before_restore (test_longterm_backup.LongTermBackupTests) ... ok
+test_checkpoint_rejects_path_traversal_and_unknown_name (test_longterm_backup.LongTermBackupTests) ... ok
+test_deleted_run_is_backupable_and_restores_into_trash (test_longterm_backup.LongTermBackupTests) ... ok
+test_full_roundtrip_preserves_stable_links_and_pending_work (test_longterm_backup.LongTermBackupTests) ... ok
+test_health_checks_structure_and_counts_without_external_calls (test_longterm_backup.LongTermBackupTests) ... ok
+test_inconsistent_metadata_snapshot_is_rejected (test_longterm_backup.LongTermBackupTests) ... ok
+test_invalid_entity_number_and_revision_are_rejected (test_longterm_backup.LongTermBackupTests) ... ok
+test_invalid_relationship_rejects_whole_bundle_before_target_write (test_longterm_backup.LongTermBackupTests) ... ok
+test_missing_checkpoint_remains_visible_as_missing_receipt (test_longterm_backup.LongTermBackupTests) ... ok
+test_missing_or_duplicate_registry_identity_is_rejected (test_longterm_backup.LongTermBackupTests) ... ok
+test_old_workspace_backup_remains_supported_separately (test_longterm_backup.LongTermBackupTests) ... ok
+test_plan_conflict_that_breaks_incoming_session_rolls_back_merge (test_longterm_backup.LongTermBackupTests) ... ok
+test_repeat_restore_adds_no_records_entities_or_history (test_longterm_backup.LongTermBackupTests) ... ok
+test_restore_keeps_local_entity_edit_instead_of_overwriting (test_longterm_backup.LongTermBackupTests) ... ok
+test_restore_keeps_newer_local_run_and_reports_conflict (test_longterm_backup.LongTermBackupTests) ... ok
+test_target_existing_record_with_other_uid_is_reused_and_links_remapped (test_longterm_backup.LongTermBackupTests) ... ok
+test_annual_backup_restore_isolated_and_idempotent (test_longterm_cli.LongTermCLITests) ... ok
+test_csv_custom_mapping_units_and_bad_rows_stay_pending (test_longterm_cli.LongTermCLITests) ... ok
+test_gpx_import_offline_reaches_inbox (test_longterm_cli.LongTermCLITests) ... ok
+test_json_import_stages_then_requires_specific_confirmed_batch (test_longterm_cli.LongTermCLITests) ... ok
+test_missing_malformed_and_invalid_input_exit_one_without_traceback (test_longterm_cli.LongTermCLITests) ... ok
+test_plan_schedule_shift_matching_complete_and_calendar_export (test_longterm_cli.LongTermCLITests) ... ok
+test_recycle_and_revert_use_explicit_revision (test_longterm_cli.LongTermCLITests) ... ok
+test_review_export_finalize_and_existing_output_preserved_before_save (test_longterm_cli.LongTermCLITests) ... ok
+test_save_preview_commit_and_optimistic_revision (test_longterm_cli.LongTermCLITests) ... ok
+test_status_health_and_empty_list_without_ui_or_api (test_longterm_cli.LongTermCLITests) ... ok
+test_tags_bulk_filters_export_and_version_history (test_longterm_cli.LongTermCLITests) ... ok
+test_archive_restore_detects_new_duplicate_identity (test_longterm_store.LongTermStoreTests) ... ok
+test_archived_equipment_remains_usable_in_old_annotation_edits (test_longterm_store.LongTermStoreTests) ... ok
+test_completed_session_requires_run_or_written_outcome (test_longterm_store.LongTermStoreTests) ... ok
+test_deleted_reference_cannot_be_added_to_new_session (test_longterm_store.LongTermStoreTests) ... ok
+test_deleted_run_restores_same_uid_and_annotation (test_longterm_store.LongTermStoreTests) ... ok
+test_edit_keeps_identity_and_captures_before_and_after (test_longterm_store.LongTermStoreTests) ... ok
+test_entities_batch_rolls_back_when_second_is_invalid (test_longterm_store.LongTermStoreTests) ... ok
+test_entity_stale_revision_and_type_change_are_rejected (test_longterm_store.LongTermStoreTests) ... ok
+test_final_weekly_review_is_immutable_even_through_store_api (test_longterm_store.LongTermStoreTests) ... ok
+test_input_validators_reject_bad_numbers_dates_ids_and_states (test_longterm_store.LongTermStoreTests) ... ok
+test_old_database_is_registered_without_changing_numbers_or_ids (test_longterm_store.LongTermStoreTests) ... ok
+test_older_program_edits_are_reconciled_without_losing_identity (test_longterm_store.LongTermStoreTests) ... ok
+test_one_run_cannot_count_in_two_sessions (test_longterm_store.LongTermStoreTests) ... ok
+test_profile_journal_and_annotation_have_single_active_identity (test_longterm_store.LongTermStoreTests) ... ok
+test_registry_ids_survive_new_store_instance (test_longterm_store.LongTermStoreTests) ... ok
+test_restore_duplicate_preserves_trash_and_existing_run (test_longterm_store.LongTermStoreTests) ... ok
+test_revert_cannot_use_another_run_history (test_longterm_store.LongTermStoreTests) ... ok
+test_revert_produces_new_version_without_rewriting_report (test_longterm_store.LongTermStoreTests) ... ok
+test_session_range_and_plan_shrink_protect_existing_schedule (test_longterm_store.LongTermStoreTests) ... ok
+test_sql_text_is_stored_as_data (test_longterm_store.LongTermStoreTests) ... ok
+test_stale_edit_rejects_without_extra_revision (test_longterm_store.LongTermStoreTests) ... ok
+test_annual_summary_has_twelve_months_and_separate_partial_count (test_personal_insights.PersonalInsightsTests) ... ok
+test_before_baseline_returns_empty_and_overlap_is_rejected (test_personal_insights.PersonalInsightsTests) ... ok
+test_comparison_uses_medians_and_reproducible_record_ids (test_personal_insights.PersonalInsightsTests) ... ok
+test_consistency_counts_days_not_runs_and_keeps_empty_weeks (test_personal_insights.PersonalInsightsTests) ... ok
+test_different_distances_routes_and_purposes_warn (test_personal_insights.PersonalInsightsTests) ... ok
+test_distribution_empty_singleton_and_interpolated_quartiles (test_personal_insights.PersonalInsightsTests) ... ok
+test_draft_refreshes_current_data_but_final_needs_followup (test_personal_insights.PersonalInsightsTests) ... ok
+test_experiment_excludes_future_and_respects_distance_filter (test_personal_insights.PersonalInsightsTests) ... ok
+test_home_preferences_control_window_and_include_pending_work (test_personal_insights.PersonalInsightsTests) ... ok
+test_insufficient_data_has_no_difference (test_personal_insights.PersonalInsightsTests) ... ok
+test_journal_alignment_excludes_middle_and_unknown_energy (test_personal_insights.PersonalInsightsTests) ... ok
+test_journal_coverage_does_not_replace_missing_values_with_zero (test_personal_insights.PersonalInsightsTests) ... ok
+test_milestones_exclude_future_and_qualify_distance_buckets (test_personal_insights.PersonalInsightsTests) ... ok
+test_partial_and_missing_metrics_are_explicitly_excluded (test_personal_insights.PersonalInsightsTests) ... ok
+test_unequal_periods_warn_and_closed_study_recomputes_current_records (test_personal_insights.PersonalInsightsTests) ... ok
+test_weekly_snapshot_keeps_facts_after_run_edit_and_delete (test_personal_insights.PersonalInsightsTests) ... ok
+test_calendar_cancellation_and_csv_formula_protection (test_planning.PlanningTests) ... ok
+test_calendar_export_folds_utf8_and_escapes_injected_properties (test_planning.PlanningTests) ... ok
+test_calendar_includes_empty_days_and_links_journal (test_planning.PlanningTests) ... ok
+test_candidates_exclude_run_already_linked_elsewhere (test_planning.PlanningTests) ... ok
+test_candidates_rank_date_and_show_purpose_mismatch (test_planning.PlanningTests) ... ok
+test_move_pending_excludes_completed_and_detects_stale_preview (test_planning.PlanningTests) ... ok
+test_move_pending_is_atomic_when_a_date_leaves_plan_range (test_planning.PlanningTests) ... ok
+test_move_single_preserves_note_and_requires_pending_state (test_planning.PlanningTests) ... ok
+test_partial_and_deleted_linked_runs_are_visible_limits (test_planning.PlanningTests) ... ok
+test_progress_no_linked_run_does_not_invent_distance (test_planning.PlanningTests) ... ok
+test_progress_uses_due_sessions_and_does_not_count_future_logs (test_planning.PlanningTests) ... ok
+test_repeat_commit_is_idempotent_for_same_date_title_and_plan (test_planning.PlanningTests) ... ok
+test_repeat_rejects_invalid_days_and_paused_plan (test_planning.PlanningTests) ... ok
+test_repeat_rejects_plan_changed_after_preview (test_planning.PlanningTests) ... ok
+test_shift_preview_checks_bounds_before_writing (test_planning.PlanningTests) ... ok
+test_shift_rejects_new_sessions_after_preview_and_changed_plan (test_planning.PlanningTests) ... ok
+test_shift_rejects_zero_days_and_completed_plan (test_planning.PlanningTests) ... ok
+test_today_actions_does_not_mark_future_sessions_overdue (test_planning.PlanningTests) ... ok
+test_weekday_expansion_has_exact_dates_and_no_automatic_progression (test_planning.PlanningTests) ... ok
+test_existing_target_survives_check_write_race (test_review_file.ReviewFileTests)
+存在性检查通过后目标才被其他进程创建：x 模式兜底，拒绝覆盖。 ... ok
+test_process_missing_input_creates_no_report (test_review_file.ReviewFileTests) ... ok
+test_process_prints_review (test_review_file.ReviewFileTests) ... ok
+test_process_refuses_existing_and_same_output (test_review_file.ReviewFileTests) ... ok
+test_write_new_file (test_review_file.ReviewFileTests) ... ok
+test_bad_filter_or_oversized_tags_never_mutate_records (test_run_organizer.OrganizerTests) ... ok
+test_batch_tags_add_remove_replace_and_preserve_other_annotation (test_run_organizer.OrganizerTests) ... ok
+test_bulk_is_all_or_nothing_when_last_revision_changes (test_run_organizer.OrganizerTests) ... ok
+test_bulk_only_missing_keeps_completed_metadata (test_run_organizer.OrganizerTests) ... ok
+test_change_diff_exposes_nested_numeric_edit (test_run_organizer.OrganizerTests) ... ok
+test_exact_and_near_duplicates_are_different_queues (test_run_organizer.OrganizerTests) ... ok
+test_gear_counts_only_linked_full_runs_and_checks_user_interval (test_run_organizer.OrganizerTests) ... ok
+test_gear_warns_dates_and_excludes_future_record (test_run_organizer.OrganizerTests) ... ok
+test_merge_keeps_background_combines_notes_and_relinks_one_session (test_run_organizer.OrganizerTests) ... ok
+test_merge_rejects_conflicting_plan_ownership_and_changes_nothing (test_run_organizer.OrganizerTests) ... ok
+test_merge_rejects_different_values_and_stale_versions (test_run_organizer.OrganizerTests) ... ok
+test_partial_scope_stays_separate_in_saved_search (test_run_organizer.OrganizerTests) ... ok
+test_quality_queue_lists_missing_fields_without_inventing_values (test_run_organizer.OrganizerTests) ... ok
+test_search_combines_date_distance_purpose_tags_and_favorite (test_run_organizer.OrganizerTests) ... ok
+test_agent_queries_goals_and_observation_feedback (test_workspace.WorkspaceTests) ... ok
+test_aggregates_weight_by_distance_and_separate_partial_scope (test_workspace.WorkspaceTests) ... ok
+test_backup_round_trip_and_repeat_restore_are_non_destructive (test_workspace.WorkspaceTests) ... ok
+test_bad_backup_rolls_back_entire_import (test_workspace.WorkspaceTests) ... ok
+test_calendar_includes_zero_days_and_week_crosses_year (test_workspace.WorkspaceTests) ... ok
+test_cancellation_preserves_visible_history (test_workspace.WorkspaceTests) ... ok
+test_case_resumes_after_new_store_with_no_secret_or_reasoning_persisted (test_workspace.WorkspaceTests) ... ok
+test_chinese_csv_and_formula_protection (test_workspace.WorkspaceTests) ... ok
+test_csv_preview_atomic_import_and_duplicate_skip (test_workspace.WorkspaceTests) ... ok
+test_csv_rejects_ambiguous_headers_and_bad_duration (test_workspace.WorkspaceTests) ... ok
+test_current_and_future_runs_excluded_from_investigation_history (test_workspace.WorkspaceTests) ... ok
+test_generate_saves_run_and_report_idempotently (test_workspace.WorkspaceTests) ... ok
+test_goal_archiving_preserves_history (test_workspace.WorkspaceTests) ... ok
+test_goal_progress_counts_only_full_records_and_dates (test_workspace.WorkspaceTests) ... ok
+test_invalid_goals_and_empty_completed_observations_rejected (test_workspace.WorkspaceTests) ... ok
+test_migrates_existing_history_without_losing_runs (test_workspace.WorkspaceTests) ... ok
+test_numeric_text_representation_does_not_duplicate_run (test_workspace.WorkspaceTests) ... ok
+test_quality_routes_filters_and_cohort_minimum (test_workspace.WorkspaceTests) ... ok
+test_report_snapshot_survives_edit_and_delete (test_workspace.WorkspaceTests) ... ok
+test_split_statistics_are_distance_weighted (test_workspace.WorkspaceTests) ... ok
+test_stale_window_cannot_overwrite_or_invoke_model (test_workspace.WorkspaceTests) ... ok
+test_zero_baseline_percentage_is_unknown (test_workspace.WorkspaceTests) ... ok
+test_connection_test_runs_only_on_click_and_displays_failure (test_workspace_app.WorkspaceAppTests) ... 2026-12-01 21:47:07.345 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_empty_workspace_pages_render_without_current_run (test_workspace_app.WorkspaceAppTests) ... 2026-12-01 21:47:08.709 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_generate_auto_saves_and_report_visible_after_restart (test_workspace_app.WorkspaceAppTests) ... 2026-12-01 21:47:11.521 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 21:47:14.447 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_goal_creation_and_stage_report_workflow (test_workspace_app.WorkspaceAppTests) ... 2026-12-01 21:47:15.791 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_graph_only_can_be_completed_manually_then_saved (test_workspace_app.WorkspaceAppTests) ... 2026-12-01 21:47:18.503 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 21:47:19.570 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_library_load_returns_to_editor_and_keeps_id (test_workspace_app.WorkspaceAppTests) ... 2026-12-01 21:47:21.159 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_task_resumes_from_archive_and_accepts_observation (test_workspace_app.WorkspaceAppTests) ... 2026-12-01 21:47:23.364 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_upload_widgets_show_actual_limits (test_workspace_app.WorkspaceAppTests) ... 2026-12-01 21:47:26.300 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_existing_output_is_never_overwritten (test_workspace_cli.WorkspaceCliTests) ... ok
+test_invalid_import_exits_nonzero_and_does_not_create_database (test_workspace_cli.WorkspaceCliTests) ... ok
+test_preview_then_commit_then_backup_restore (test_workspace_cli.WorkspaceCliTests) ... ok
+
+----------------------------------------------------------------------
+Ran 254 tests in 414.561s
+
+OK

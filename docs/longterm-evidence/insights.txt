@@ -1,0 +1,21 @@
+test_annual_summary_has_twelve_months_and_separate_partial_count (test_personal_insights.PersonalInsightsTests) ... ok
+test_before_baseline_returns_empty_and_overlap_is_rejected (test_personal_insights.PersonalInsightsTests) ... ok
+test_comparison_uses_medians_and_reproducible_record_ids (test_personal_insights.PersonalInsightsTests) ... ok
+test_consistency_counts_days_not_runs_and_keeps_empty_weeks (test_personal_insights.PersonalInsightsTests) ... ok
+test_different_distances_routes_and_purposes_warn (test_personal_insights.PersonalInsightsTests) ... ok
+test_distribution_empty_singleton_and_interpolated_quartiles (test_personal_insights.PersonalInsightsTests) ... ok
+test_draft_refreshes_current_data_but_final_needs_followup (test_personal_insights.PersonalInsightsTests) ... ok
+test_experiment_excludes_future_and_respects_distance_filter (test_personal_insights.PersonalInsightsTests) ... ok
+test_home_preferences_control_window_and_include_pending_work (test_personal_insights.PersonalInsightsTests) ... ok
+test_insufficient_data_has_no_difference (test_personal_insights.PersonalInsightsTests) ... ok
+test_journal_alignment_excludes_middle_and_unknown_energy (test_personal_insights.PersonalInsightsTests) ... ok
+test_journal_coverage_does_not_replace_missing_values_with_zero (test_personal_insights.PersonalInsightsTests) ... ok
+test_milestones_exclude_future_and_qualify_distance_buckets (test_personal_insights.PersonalInsightsTests) ... ok
+test_partial_and_missing_metrics_are_explicitly_excluded (test_personal_insights.PersonalInsightsTests) ... ok
+test_unequal_periods_warn_and_closed_study_recomputes_current_records (test_personal_insights.PersonalInsightsTests) ... ok
+test_weekly_snapshot_keeps_facts_after_run_edit_and_delete (test_personal_insights.PersonalInsightsTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 8.512s
+
+OK

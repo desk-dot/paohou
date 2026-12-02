@@ -80,7 +80,7 @@ def calculate_metrics(record):
     has_totals = bool(record["total_distance_km"] and record["total_duration_s"])
     distance = record["total_distance_km"] if has_totals else split_distance
     duration = record["total_duration_s"] if has_totals else split_duration
-    scope = "截图全程汇总" if has_totals else "已录入分段（不一定覆盖全程）"
+    scope = "已确认全程汇总" if has_totals else "已录入分段（不一定覆盖全程）"
     if not has_totals:
         warnings.append("全程距离或用时缺失：均配速仅按已录入分段估算。")
     if splits and record["total_distance_km"]:

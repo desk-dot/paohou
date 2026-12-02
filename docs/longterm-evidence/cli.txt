@@ -1,0 +1,16 @@
+test_annual_backup_restore_isolated_and_idempotent (test_longterm_cli.LongTermCLITests) ... ok
+test_csv_custom_mapping_units_and_bad_rows_stay_pending (test_longterm_cli.LongTermCLITests) ... ok
+test_gpx_import_offline_reaches_inbox (test_longterm_cli.LongTermCLITests) ... ok
+test_json_import_stages_then_requires_specific_confirmed_batch (test_longterm_cli.LongTermCLITests) ... ok
+test_missing_malformed_and_invalid_input_exit_one_without_traceback (test_longterm_cli.LongTermCLITests) ... ok
+test_plan_schedule_shift_matching_complete_and_calendar_export (test_longterm_cli.LongTermCLITests) ... ok
+test_recycle_and_revert_use_explicit_revision (test_longterm_cli.LongTermCLITests) ... ok
+test_review_export_finalize_and_existing_output_preserved_before_save (test_longterm_cli.LongTermCLITests) ... ok
+test_save_preview_commit_and_optimistic_revision (test_longterm_cli.LongTermCLITests) ... ok
+test_status_health_and_empty_list_without_ui_or_api (test_longterm_cli.LongTermCLITests) ... ok
+test_tags_bulk_filters_export_and_version_history (test_longterm_cli.LongTermCLITests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 44.245s
+
+OK

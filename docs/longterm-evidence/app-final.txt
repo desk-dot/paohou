@@ -1,0 +1,42 @@
+test_all_new_empty_pages_render_without_model_configuration (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:45:48.192 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_batch_reschedule_preview_confirmation_and_saved_date (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:45:58.214 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_checkpoint_verify_and_integrity_buttons (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:02.554 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_create_plan_repeat_preview_commit_and_restart (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:06.482 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 21:46:09.777 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_daily_record_form_persists_unknowns_and_updates_same_day (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:11.092 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_demo_banner_is_visible_and_home_navigation_works (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:14.227 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_empty_submodes_and_upload_limits (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:16.680 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_gear_creation_annotation_and_usage_workflow (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:21.652 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_inbox_invalid_draft_correct_confirm_and_reopen (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:26.978 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 21:46:30.683 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_invalid_plan_reports_error_without_persisting (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:31.931 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_preferences_opt_in_survives_restart (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:33.617 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-01 21:46:35.524 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_recycle_restore_retains_stable_identity (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:37.228 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_saved_collection_is_dynamic_and_filter_controls_restore (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:39.928 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_session_completion_requires_confirmation_and_updates_plan (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:44.197 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_study_creation_and_annual_archive_render_with_samples (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:47.485 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_study_filters_persist_in_created_observation (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:53.587 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_weekly_draft_then_finalize_and_view_immutable_report (test_longterm_app.LongTermAppTests) ... 2026-12-01 21:46:56.646 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 72.464s
+
+OK

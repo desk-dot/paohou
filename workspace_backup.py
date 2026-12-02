@@ -1,8 +1,10 @@
 """Portable JSON workspace backups, validated in isolation before an atomic merge."""
 from contextlib import closing
+from datetime import datetime
 from pathlib import Path
 import json
 import tempfile
+import sqlite3
 
 from workspace_store import WorkspaceStore, encode, now
 from upload_limits import MIB, WORKSPACE_MIB, check_size
@@ -47,6 +49,19 @@ def _identity(row):
     return ident
 
 
+def _timestamp(row, key):
+    value = row.get(key)
+    if not isinstance(value, str) or len(value) > 100:
+        raise ValueError("备份时间格式错误")
+    try:
+        stamp = datetime.fromisoformat(value)
+    except ValueError:
+        raise ValueError("备份时间格式错误") from None
+    if stamp.tzinfo is None:
+        raise ValueError("备份时间必须保留时区")
+    return value
+
+
 def import_workspace(store, data):
     payload = read_backup(data)
     with tempfile.TemporaryDirectory(prefix="paohou-restore-") as folder:
@@ -57,21 +72,29 @@ def import_workspace(store, data):
                                                "runs": payload["runs"][offset:offset + 1000]}, ensure_ascii=False))
             # Reuse normal write validators; arbitrary SQL/schema never comes from the backup.
             for row in payload["reports"]:
-                _identity(row)
-                staging.save_report(kind=row["kind"], title=row["title"], run_date=row["run_date"],
+                ident = _identity(row)
+                new_id = staging.save_report(kind=row["kind"], title=row["title"], run_date=row["run_date"],
                                     body=row["body"], snapshot=json.loads(row["snapshot"]), trace=json.loads(row["trace"]))
+                with closing(staging._connect()) as con, con:
+                    con.execute("UPDATE reports SET id=?,created_at=? WHERE id=?",
+                                (ident, _timestamp(row, "created_at"), new_id))
             for row in payload["cases"]:
                 ident = _identity(row)
                 new_id, _ = staging.save_case(json.loads(row["state"]))
                 with closing(staging._connect()) as con, con:
-                    con.execute("UPDATE cases SET id=? WHERE id=?", (ident, new_id))
+                    revision = row.get("revision")
+                    if type(revision) is not int or not 1 <= revision <= 100000000:
+                        raise ValueError("调查版本无效")
+                    con.execute("UPDATE cases SET id=?,revision=?,created_at=?,updated_at=? WHERE id=?",
+                                (ident, revision, _timestamp(row, "created_at"), _timestamp(row, "updated_at"), new_id))
             for row in payload["goals"]:
                 ident = _identity(row)
                 if row["archived"] not in (0, 1):
                     raise ValueError("目标归档状态无效")
                 new_id = staging.save_goal(json.loads(row["payload"]))
                 with closing(staging._connect()) as con, con:
-                    con.execute("UPDATE goals SET id=?,archived=? WHERE id=?", (ident, row["archived"], new_id))
+                    con.execute("UPDATE goals SET id=?,archived=?,created_at=? WHERE id=?",
+                                (ident, row["archived"], _timestamp(row, "created_at"), new_id))
             for row in payload["observations"]:
                 ident = _identity(row)
                 if not isinstance(row["source_case"], str) or len(row["source_case"]) > 32:
@@ -79,8 +102,9 @@ def import_workspace(store, data):
                 new_id = staging.add_observation(row["task"], row["due_date"], row["source_case"])
                 staging.update_observation(new_id, row["status"], row["outcome"])
                 with closing(staging._connect()) as con, con:
-                    con.execute("UPDATE observations SET id=? WHERE id=?", (ident, new_id))
-        except (KeyError, TypeError, ValueError) as exc:
+                    con.execute("UPDATE observations SET id=?,created_at=?,updated_at=? WHERE id=?",
+                                (ident, _timestamp(row, "created_at"), _timestamp(row, "updated_at"), new_id))
+        except (KeyError, TypeError, ValueError, sqlite3.Error) as exc:
             raise ValueError(f"备份校验失败，没有写入工作台：{exc}") from None
         counts = {}
         with closing(staging._connect()) as source, closing(store._connect()) as target, target:

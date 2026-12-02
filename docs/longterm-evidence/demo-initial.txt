@@ -1,0 +1,9 @@
+test_demo_repeats_for_a_different_date_without_calendar_assumptions (test_demo_workflow.DemoWorkflowTests) ... ok
+test_full_journey_correct_import_followup_agent_and_restore (test_demo_workflow.DemoWorkflowTests) ... ok
+test_seed_failure_does_not_publish_partial_database (test_demo_workflow.DemoWorkflowTests) ... ok
+test_synthetic_seed_is_complete_isolated_and_never_overwrites (test_demo_workflow.DemoWorkflowTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 32.902s
+
+OK
